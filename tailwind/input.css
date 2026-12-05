@@ -255,10 +255,6 @@
     @apply flex flex-wrap items-center justify-between gap-2 mx-3 mt-3 py-3 border-t border-term-line text-sm;
 }
 
-.c-project:hover .c-project-foot {
-    @apply border-t-normal-red;
-}
-
 .c-project-avail {
     @apply text-term-muted;
 }
