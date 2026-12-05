@@ -256,14 +256,14 @@
 }
 
 .c-project-toggle {
-    @apply text-term-muted hover:text-normal-red focus-visible:outline-none focus-visible:text-normal-red;
+    @apply ml-auto text-term-muted hover:text-normal-red focus-visible:outline-none focus-visible:text-normal-red;
 }
 
 .c-project-toggle::before { content: "[+] "; }
 .c-project.is-open .c-project-toggle::before { content: "[-] "; }
 
 .c-project-links {
-    @apply flex flex-wrap gap-3 ml-auto;
+    @apply flex flex-wrap gap-3;
 }
 
 /* Older projects, collapsed under a "show more" button (native <details>, works without JavaScript). */
