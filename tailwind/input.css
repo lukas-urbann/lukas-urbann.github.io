@@ -137,13 +137,20 @@
     @apply font-bold leading-tight text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl;
 }
 
-/* Accent red -> orange -> gold gradient, used only on the two big headings. */
+/* Two-part gradient: the intro heading runs red -> orange and the projects heading carries on orange -> gold. */
 #text-portfolio,
 .c-project-intro h2 {
-    background: linear-gradient(90deg, #f73d3d 0%, #ff7a3d 50%, #ffc93d 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+#text-portfolio {
+    background-image: linear-gradient(90deg, #f73d3d 0%, #ff8a3d 100%);
+}
+
+.c-project-intro h2 {
+    background-image: linear-gradient(90deg, #ff8a3d 0%, #ffd23f 100%);
 }
 
 .c-cursor {
