@@ -17,31 +17,24 @@ pageTitle: Form
 <body class="overflow-x-hidden">
 {% include "partials/notification.njk" %}
 
-<div class="c-form">
-    <a class="hover:text-normal-red underline" href="/">&lt;&lt;&nbsp;<span id="form-back">{{ strings.form.back | t("cz") }}</span></a>
-    <h1 id="form-header">{{ strings.form.header | t("cz") }}</h1>
-    <form action="../php/form-submit.php" method="POST" accept-charset="utf-8">
-        <label for="name"><span class="text-normal-red">&gt;&gt;</span>
-            &nbsp;<span id="form-name">{{ strings.form.name | t("cz") }}</span></label>
-        <br>
-        <input placeholder="..." type="text" id="name" name="name" maxlength="100" required/>
-        <br>
-        <label for="email"><span class="text-normal-red">&gt;&gt;</span>
-            &nbsp;<span id="form-email">{{ strings.form.email | t("cz") }}</span></label>
-        <br>
-        <input placeholder="..." type="email" id="email" name="email" required/>
-        <br>
-        <label for="message"><span class="text-normal-red">&gt;&gt;</span>
-            &nbsp;<span id="form-message">{{ strings.form.message | t("cz") }}</span></label>
-        <br>
-        <textarea placeholder="..." name="message" id="message" cols="30" rows="10" maxlength="5000"
-                  required></textarea>
-        <br>
-        <div class="text-center">
-            <button class="notification-btn" type="submit" name="submit" id="form-send">{{ strings.form.send | t("cz") }}</button>
-        </div>
-    </form>
+<main class="c-form-page">
+<div class="c-term">
+    <div class="c-term-bar"><span>~/contact_form</span><span aria-hidden="true">[x]</span></div>
+    <div class="c-form">
+        <a class="c-form-back" href="/">&lt;&lt; <span id="form-back">{{ strings.form.back | t("cz") }}</span></a>
+        <h1 class="c-heading"><span class="text-normal-red">//</span> <span id="form-header">{{ strings.form.header | t("cz") }}</span></h1>
+        <form action="../php/form-submit.php" method="POST" accept-charset="utf-8">
+            <label for="name"><span class="c-form-prompt">$</span> <span id="form-name">{{ strings.form.name | t("cz") }}</span></label>
+            <input placeholder="..." type="text" id="name" name="name" maxlength="100" required/>
+            <label for="email"><span class="c-form-prompt">$</span> <span id="form-email">{{ strings.form.email | t("cz") }}</span></label>
+            <input placeholder="..." type="email" id="email" name="email" required/>
+            <label for="message"><span class="c-form-prompt">$</span> <span id="form-message">{{ strings.form.message | t("cz") }}</span></label>
+            <textarea placeholder="..." name="message" id="message" cols="30" rows="10" maxlength="5000" required></textarea>
+            <button class="c-btn" type="submit" name="submit" id="form-send">{{ strings.form.send | t("cz") }}</button>
+        </form>
+    </div>
 </div>
+</main>
 
 <script src="/page/javascript/overlay.js"></script>
 <script src="/page/javascript/language.js"></script>

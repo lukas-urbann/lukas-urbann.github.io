@@ -4,14 +4,17 @@ const EMAIL_TO = 'info@urban-lukas.cz';
 function page($title_html, $body_html, $after_html, $button_onclick)
 {
     include('../html/upper.html');
-    echo "<div class='text-center bg-dark-black p-8 w-max m-12 relative block'>
-            <h1 class='text-4xl font-black'>$title_html</h1>
-            <br>------------------<br>
-            $body_html
-            ------------------<br><br>
-            $after_html
-            <div onclick=\"$button_onclick\" class='notification-btn'><span id='form-error-back'>Back</span></div>
-          </div>";
+    echo "<main class='c-form-page'>
+            <div class='c-term'>
+              <div class='c-term-bar'><span>~/contact_form</span><span aria-hidden='true'>[x]</span></div>
+              <div class='c-form c-form-result'>
+                <h1 class='c-heading'><span class='text-normal-red'>//</span> $title_html</h1>
+                <p class='c-form-result-body'>$body_html</p>
+                <p class='c-muted'>$after_html</p>
+                <button type='button' onclick=\"$button_onclick\" class='c-btn'><span id='form-error-back'>Back</span></button>
+              </div>
+            </div>
+          </main>";
     include('../html/lower.html');
     exit;
 }
@@ -21,7 +24,7 @@ function problem($error_html)
     page(
         "<span id='form-error-header'>Chybně vyplněný formulář!</span>",
         $error_html,
-        "<span id='form-error-text'>Prosím, opravte špatně zadané údaje a zašlete formulář znovu.</span><br><br>",
+        "<span id='form-error-text'>Prosím, opravte špatně zadané údaje a zašlete formulář znovu.</span>",
         'window.history.back();'
     );
 }

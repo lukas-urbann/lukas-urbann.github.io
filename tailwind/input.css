@@ -365,15 +365,35 @@
     @apply mt-1 text-xs text-term-muted;
 }
 
-/* ---------- Contact form ---------- */
+/* ---------- Contact form (also the result pages printed by form-submit.php) ---------- */
+.c-form-page {
+    @apply container mx-auto px-2 py-8 md:px-4 md:py-16 md:w-2/3 xl:w-1/2;
+}
+
 .c-form {
-    @apply relative container mx-auto w-full p-8 border border-term-line bg-dark-black md:mt-12 md:w-2/3 md:p-12 xl:w-1/2;
+    @apply p-5 md:p-10;
+}
+
+.c-form .c-heading {
+    @apply mb-8;
+}
+
+.c-form-back {
+    @apply inline-block mb-6 text-sm text-term-muted hover:text-normal-red;
+}
+
+.c-form label {
+    @apply block text-sm text-term-muted;
+}
+
+.c-form-prompt {
+    @apply text-normal-red;
 }
 
 .c-form input,
 .c-form textarea {
-    @apply w-full mt-2 mb-4 p-2 border border-term-line bg-normal-black text-normal-white
-    focus:outline-none focus:border-normal-red;
+    @apply block w-full mt-2 mb-5 p-2 border border-term-line bg-normal-black text-normal-white
+    placeholder:text-term-muted focus:outline-none focus:border-normal-red;
 }
 
 .c-form input {
@@ -384,10 +404,10 @@
     @apply resize-none;
 }
 
-.c-form label {
-    @apply text-normal-white;
+.c-form button.c-btn {
+    @apply mt-2 cursor-pointer;
 }
 
-.c-form h1 {
-    @apply mt-6 mb-12 text-center text-4xl font-bold text-normal-white;
+.c-form-result-body {
+    @apply mb-4 text-normal-white;
 }
