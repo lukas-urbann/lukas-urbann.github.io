@@ -228,7 +228,8 @@
     @apply text-normal-red;
 }
 
-/* The line above the description lights up with the card's red hover border. */
+/* The lines under the card title and above the description light up with the card's red hover border. */
+.c-project:hover .c-project-head,
 .c-project:hover .c-project-img {
     @apply border-b-normal-red;
 }
