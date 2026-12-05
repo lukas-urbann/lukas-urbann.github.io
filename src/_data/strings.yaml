@@ -36,11 +36,8 @@ projects:
     cz: Projekty,<br>na kterých<br>jsem pracoval
     en: Projects<br>I worked on
   older:
-    cz: Zobrazit starší projekty
-    en: Show older projects
-  older_hide:
-    cz: Skrýt starší projekty
-    en: Hide older projects
+    cz: Starší projekty
+    en: Older projects
   more:
     cz: víc
     en: more

@@ -262,18 +262,6 @@
 .c-project-more > summary::before { content: "[+] "; @apply text-normal-red; }
 .c-project-more[open] > summary::before { content: "[-] "; }
 
-.c-project-more-open {
-    @apply hidden;
-}
-
-.c-project-more[open] .c-project-more-open {
-    @apply inline;
-}
-
-.c-project-more[open] .c-project-more-closed {
-    @apply hidden;
-}
-
 /* ---------- About me ---------- */
 .c-about {
     @apply grid grid-cols-1 gap-8 p-5 md:grid-cols-3 md:p-10;

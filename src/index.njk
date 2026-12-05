@@ -89,8 +89,7 @@ pageTitle: Main
     {% if projects.length > site.projectsShown %}
     <details class="c-project-more">
         <summary>
-            <span class="c-project-more-closed">{{ strings.projects.older | t(lang) }}</span>
-            <span class="c-project-more-open">{{ strings.projects.older_hide | t(lang) }}</span>
+            {{ strings.projects.older | t(lang) }}
         </summary>
         <div class="c-project-grid">
             {% for project in projects %}{% if loop.index > site.projectsShown %}
