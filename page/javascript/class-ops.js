@@ -15,7 +15,9 @@ function hideUnneededToggles() {
         const desc = card.querySelector('.c-project-desc');
         // Cards inside the closed "older projects" box have no size yet; check them when it opens.
         if (desc.clientHeight === 0) return;
-        card.querySelector('.c-project-toggle').hidden = desc.scrollHeight <= desc.clientHeight + 1;
+        const needed = desc.scrollHeight > desc.clientHeight + 1;
+        card.querySelector('.c-project-toggle').hidden = !needed;
+        card.querySelector('.c-project-avail').hidden = needed;
     });
 }
 

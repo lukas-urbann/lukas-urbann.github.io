@@ -252,18 +252,26 @@
 }
 
 .c-project-foot {
-    @apply flex flex-wrap items-center justify-between gap-2 px-3 py-3 text-sm;
+    @apply flex flex-wrap items-center justify-between gap-2 mx-3 mt-3 py-3 border-t border-term-line text-sm;
+}
+
+.c-project:hover .c-project-foot {
+    @apply border-t-normal-red;
+}
+
+.c-project-avail {
+    @apply text-term-muted;
 }
 
 .c-project-toggle {
-    @apply ml-auto text-term-muted hover:text-normal-red focus-visible:outline-none focus-visible:text-normal-red;
+    @apply text-term-muted hover:text-normal-red focus-visible:outline-none focus-visible:text-normal-red;
 }
 
 .c-project-toggle::before { content: "[+] "; }
 .c-project.is-open .c-project-toggle::before { content: "[-] "; }
 
 .c-project-links {
-    @apply flex flex-wrap gap-3;
+    @apply flex flex-wrap justify-end gap-3 ml-auto;
 }
 
 /* Older projects, collapsed under a "show more" button (native <details>, works without JavaScript). */

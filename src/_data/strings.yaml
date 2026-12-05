@@ -38,6 +38,9 @@ projects:
   older:
     cz: Starší projekty
     en: Older projects
+  available:
+    cz: "Dostupné:"
+    en: "Available on:"
   more:
     cz: víc
     en: more

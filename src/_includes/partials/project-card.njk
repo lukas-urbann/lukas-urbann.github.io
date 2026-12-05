@@ -10,13 +10,15 @@
     <div class="c-project-panel">
     <p class="c-project-desc">{{ project[lang.code].description }}</p>
     <footer class="c-project-foot">
+        {# Left: the "more" toggle if the text is longer than the card shows (page/javascript/class-ops.js swaps these), else a label. #}
+        <span class="c-project-avail">{{ strings.projects.available | t(lang) }}</span>
+        <button type="button" class="c-project-toggle" aria-expanded="false" onclick="toggleDescription(this)" hidden
+                data-more="{{ strings.projects.more | t(lang) }}" data-less="{{ strings.projects.less | t(lang) }}">{{ strings.projects.more | t(lang) }}</button>
         <span class="c-project-links">
             {%- for type, url in project.links %}
             <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ title }} – {{ labels[type] }}">{{ labels[type] }}</a>
             {%- endfor %}
         </span>
-        <button type="button" class="c-project-toggle" aria-expanded="false" onclick="toggleDescription(this)"
-                data-more="{{ strings.projects.more | t(lang) }}" data-less="{{ strings.projects.less | t(lang) }}">{{ strings.projects.more | t(lang) }}</button>
     </footer>
     </div>
 </article>
