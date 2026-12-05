@@ -221,6 +221,11 @@
     @apply text-normal-red;
 }
 
+/* The line above the description lights up with the card's red hover border. */
+.c-project:hover .c-project-img {
+    @apply border-b-normal-red;
+}
+
 .c-project-img {
     @apply w-full aspect-video object-cover border-b border-term-line;
 }
