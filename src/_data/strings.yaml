@@ -78,35 +78,23 @@ about:
         - Unity
         - C#
         - Godot
-        - GameMaker
         - cz: Herní mechaniky
           en: Gameplay mechanics
-        - cz: Multiplayer a Steamworks
-          en: Multiplayer & Steamworks
+        - Steamworks
         - cz: Lokalizační systémy
           en: Localization systems
         - cz: Questové systémy
           en: Quest systems
         - Game design
     - label:
-        cz: Programování
-        en: Programming
+        cz: Programování a nástroje
+        en: Programming & tools
       items:
         - .NET
-        - Java
-        - TypeScript
         - Bash
-        - Vue.js
-        - Angular
         - Tailwind CSS
-    - label:
-        cz: Nástroje
-        en: Tools
-      items:
         - Git
         - Plastic SCM
-        - GitHub Actions
-        - CI/CD
         - Jira
         - Blender
         - Figma
@@ -115,7 +103,6 @@ about:
         en: Servers & network
       items:
         - Linux
-        - Docker
         - OpenMediaVault
         - Cisco
         - self-hosting
@@ -123,6 +110,9 @@ about:
         cz: Umělá inteligence
         en: AI
       items:
+        - Claude Code
+        - cz: Agentní programování
+          en: Agentic coding
         - Ollama
         - Hunyuan3D-2
         - FLUX.1
