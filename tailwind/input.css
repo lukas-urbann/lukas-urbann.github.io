@@ -325,10 +325,26 @@
 }
 
 .c-skills {
-    @apply flex flex-wrap gap-2 mt-3;
+    @apply mt-3 space-y-3;
 }
 
-.c-skills li {
+.c-skill-group {
+    @apply flex flex-col gap-1.5 md:flex-row md:gap-4;
+}
+
+.c-skill-group dt {
+    @apply shrink-0 pt-1 text-sm text-term-muted md:w-44;
+}
+
+.c-skill-group dt::after {
+    content: ":";
+}
+
+.c-skill-group ul {
+    @apply flex flex-wrap gap-2;
+}
+
+.c-skill-group li {
     @apply px-2 py-0.5 border border-term-line text-sm text-normal-white;
 }
 

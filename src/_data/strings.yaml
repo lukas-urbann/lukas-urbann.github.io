@@ -69,23 +69,65 @@ about:
       en: I enjoy working in a team, programming and designing games.
     - cz: Jsem otevřený spolupráci a přijímám zakázky.
       en: I am open to collaboration and accept commissions.
+  # Skill groups: a label and its tags. Tags that are the same in both languages are written once as plain text.
   skills:
-    - cz: Unity
-      en: Unity
-    - cz: C#
-      en: C#
-    - cz: GameMaker
-      en: GameMaker
-    - cz: Herní mechaniky
-      en: Gameplay mechanics
-    - cz: Lokalizační systémy
-      en: Localization systems
-    - cz: Questové systémy
-      en: Quest systems
-    - cz: Game design
-      en: Game design
-    - cz: Umělá inteligence
-      en: Artificial intelligence
+    - label:
+        cz: Herní vývoj
+        en: Game dev
+      items:
+        - Unity
+        - C#
+        - Godot
+        - GameMaker
+        - cz: Herní mechaniky
+          en: Gameplay mechanics
+        - cz: Multiplayer a Steamworks
+          en: Multiplayer & Steamworks
+        - cz: Lokalizační systémy
+          en: Localization systems
+        - cz: Questové systémy
+          en: Quest systems
+        - Game design
+    - label:
+        cz: Programování
+        en: Programming
+      items:
+        - .NET
+        - Java
+        - TypeScript
+        - Bash
+        - Vue.js
+        - Angular
+        - Tailwind CSS
+    - label:
+        cz: Nástroje
+        en: Tools
+      items:
+        - Git
+        - Plastic SCM
+        - GitHub Actions
+        - CI/CD
+        - Jira
+        - Blender
+        - Figma
+    - label:
+        cz: Servery a síť
+        en: Servers & network
+      items:
+        - Linux
+        - Docker
+        - OpenMediaVault
+        - Cisco
+        - self-hosting
+    - label:
+        cz: Umělá inteligence
+        en: AI
+      items:
+        - Ollama
+        - Hunyuan3D-2
+        - FLUX.1
+        - cz: Generativní 3D modely
+          en: Generative 3D models
 
 contact:
   title:

@@ -122,11 +122,20 @@ pageTitle: Main
         </div>
         <div class="c-skills-row">
             <p class="c-prompt">ls ./skills</p>
-            <ul class="c-skills">
-                {%- for skill in strings.about.skills %}
-                <li>{{ skill | t(lang) }}</li>
+            <dl class="c-skills">
+                {%- for group in strings.about.skills %}
+                <div class="c-skill-group">
+                    <dt>{{ group.label | t(lang) }}</dt>
+                    <dd>
+                        <ul>
+                            {%- for skill in group.items %}
+                            <li>{{ skill if skill is string else (skill | t(lang)) }}</li>
+                            {%- endfor %}
+                        </ul>
+                    </dd>
+                </div>
                 {%- endfor %}
-            </ul>
+            </dl>
         </div>
     </div>
 </section>
