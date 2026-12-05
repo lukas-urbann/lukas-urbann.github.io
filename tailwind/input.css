@@ -264,7 +264,12 @@
 
 /* ---------- About me ---------- */
 .c-about {
-    @apply grid grid-cols-1 gap-8 p-5 md:grid-cols-3 md:p-10;
+    @apply grid grid-cols-1 gap-8 p-5 pb-0 md:grid-cols-3 md:p-10 md:pb-0;
+}
+
+/* Skills sit on their own row, spanning the full width of the panel. */
+.c-skills-row {
+    @apply p-5 pt-6 md:p-10 md:pt-8;
 }
 
 .c-about-photo {

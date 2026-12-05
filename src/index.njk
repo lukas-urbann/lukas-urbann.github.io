@@ -118,13 +118,15 @@ pageTitle: Main
                     <li>{{ item | t(lang) }}</li>
                     {%- endfor %}
                 </ul>
-                <p class="c-prompt mt-6">ls ./skills</p>
-                <ul class="c-skills">
-                    {%- for skill in strings.about.skills %}
-                    <li>{{ skill | t(lang) }}</li>
-                    {%- endfor %}
-                </ul>
             </div>
+        </div>
+        <div class="c-skills-row">
+            <p class="c-prompt">ls ./skills</p>
+            <ul class="c-skills">
+                {%- for skill in strings.about.skills %}
+                <li>{{ skill | t(lang) }}</li>
+                {%- endfor %}
+            </ul>
         </div>
     </div>
 </section>
