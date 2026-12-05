@@ -47,31 +47,42 @@ pageTitle: Main
 
 {% include "partials/nav.njk" %}
 
+<main>
 <!-- Introduction -->
-<section class="section-content c-section bg-normal-black" id="introduction">
-    <div class="c-intro-grid">
-        <div class="c-intro-title box-shadow">
-            <div>
-                <h1 id="text-portfolio">{{ strings.intro.title | t(lang) }}</h1>
-                <br>
+<section class="section-content c-section" id="introduction">
+    <div class="c-term">
+        <div class="c-term-bar"><span>~/portfolio</span><span class="c-term-dots" aria-hidden="true">[_][□][x]</span></div>
+        <div class="c-intro-grid">
+            <div class="c-intro-title">
+                <p class="c-prompt">whoami</p>
+                <p class="c-intro-name">{{ site.title }} <span class="text-dark-white">// game developer · Unity&nbsp;·&nbsp;C#</span></p>
+                <h1><span id="text-portfolio">{{ strings.intro.title | t(lang) }}</span><span class="c-cursor" aria-hidden="true"></span></h1>
+                <p class="c-prompt mt-8">cat about.txt</p>
+                <p class="c-intro-text" id="text-intro-about">{{ strings.intro.text | t(lang) }}</p>
+                <p class="c-intro-links">
+                    <a href="#portfolio">{{ strings.nav.portfolio | t(lang) }}</a>
+                    <a href="#contact">{{ strings.nav.contact | t(lang) }}</a>
+                    <a href="{{ site.cv }}" target="_blank">cv.pdf</a>
+                </p>
             </div>
-        </div>
-        <div class="c-intro-about box-shadow" style="background-image: url(/page/img/gaming.webp);">
-            <p class="text-shadow-black" id="text-intro-about">{{ strings.intro.text | t(lang) }}</p>
+            <figure class="c-intro-image">
+                <img src="/page/img/gaming.webp" alt="" width="2000" height="2500" fetchpriority="high"/>
+                <figcaption>gaming.webp</figcaption>
+            </figure>
         </div>
     </div>
 </section>
-<div class="text-4xl text-center mt-12">
-    <a class="hover:text-normal-red" href="#portfolio"><i aria-hidden="true" class="fa-solid fa-arrow-down"></i></a>
-</div>
 
 <!-- Portfolio (projects come from _data/projects.yaml) -->
-<section class="section-content c-section pt-24" id="portfolio">
+<section class="section-content c-section" id="portfolio">
     <div class="c-project-grid">
-        <div class="c-project-intro fancy-background box-shadow">
-            <h2><span id="text-my-projects">{{ strings.projects.title | t(lang) }}</span></h2>
+        <div class="c-project-intro">
+            <p class="c-prompt">ls ./projects</p>
+            <h2 id="text-my-projects">{{ strings.projects.title | t(lang) }}</h2>
+            <p class="c-muted">total {{ projects.length }}</p>
         </div>
         {% for project in projects %}{% if loop.index <= site.projectsShown %}
+        {% set num = loop.index %}
         {% include "partials/project-card.njk" %}
         {% endif %}{% endfor %}
     </div>
@@ -80,10 +91,10 @@ pageTitle: Main
         <summary>
             <span class="c-project-more-closed">{{ strings.projects.older | t(lang) }}</span>
             <span class="c-project-more-open">{{ strings.projects.older_hide | t(lang) }}</span>
-            <i aria-hidden="true" class="fa-solid fa-chevron-down"></i>
         </summary>
         <div class="c-project-grid">
             {% for project in projects %}{% if loop.index > site.projectsShown %}
+            {% set num = loop.index %}
             {% include "partials/project-card.njk" %}
             {% endif %}{% endfor %}
         </div>
@@ -92,21 +103,23 @@ pageTitle: Main
 </section>
 
 <!-- About me -->
-<section class="section-content c-section pt-24" id="about-me">
-    <div class="c-about box-shadow" style="background-image: url(/page/img/keyboard.webp);">
-        <h2 class="text-4xl text-shadow-black"><span class="text-normal-red">//</span>
-            <span id="text-about-me">{{ strings.about.title | t(lang) }}</span>
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2">
-            <div class="c-about-photo" style="background-image: url(/page/img/me.webp);">
-                <p class="c-about-badge" id="text-thats-me">{{ strings.about.thats_me | t(lang) }}</p>
-            </div>
-            <div class="my-auto">
-                <ul class="c-about-list inner-border-gray">
+<section class="section-content c-section" id="about-me">
+    <div class="c-term">
+        <div class="c-term-bar"><span>~/about_me</span><span class="c-term-dots" aria-hidden="true">[_][□][x]</span></div>
+        <div class="c-about">
+            <figure class="c-about-photo">
+                <img src="/page/img/me.webp" alt="{{ site.title }}" width="1000" height="1000" loading="lazy" decoding="async"/>
+                <figcaption id="text-thats-me">&lt;- {{ strings.about.thats_me | t(lang) }}</figcaption>
+            </figure>
+            <div>
+                <h2 class="c-heading"><span class="text-normal-red">//</span> <span id="text-about-me">{{ strings.about.title | t(lang) }}</span></h2>
+                <p class="c-prompt">cat about_me.md</p>
+                <ul class="c-about-list">
                     {%- for item in strings.about.items %}
-                    <li><i aria-hidden="true" class="fa-solid fa-angles-right"></i>&nbsp;<span>{{ item | t(lang) }}</span></li>
+                    <li>{{ item | t(lang) }}</li>
                     {%- endfor %}
                 </ul>
+                <p class="c-prompt mt-6">ls ./skills</p>
                 <ul class="c-skills">
                     {%- for skill in strings.about.skills %}
                     <li>{{ skill | t(lang) }}</li>
@@ -118,28 +131,30 @@ pageTitle: Main
 </section>
 
 <!-- Contact -->
-<section class="section-content c-section font-black mb-32 pt-24" id="contact">
-    <div class="c-contact-grid">
-        <h2 class="c-contact-title box-shadow text-shadow-black" id="contact-title"
-             style="background-image: url(/page/img/contact.webp);">{{ strings.contact.title | t(lang) }}</h2>
-        <div class="c-contact-card box-shadow bg-left-bottom mr-2" style="background-image: url(/page/img/contact.webp);">
-            <div class="inner-border-gray !w-11/12 md:!w-3/4" id="contact-mail">
-                <p>{{ strings.contact.mail | t(lang) }}</p>
-                <a class="c-contact-mail" href="mailto:{{ site.email }}"><i aria-hidden="true" class="fa-solid fa-envelope"></i> {{ site.email | replace("@", "<wbr>@") }}</a>
-            </div>
-        </div>
-        <div class="c-contact-card box-shadow bg-top ml-2" style="background-image: url(/page/img/contact.webp);">
-            <div class="inner-border-gray" id="contact-work">
-                {{ strings.contact.work | t(lang) }}
-                <a href="{{ site.formUrl }}" class="text-normal-red underline">{{ strings.contact.work_link | t(lang) }}</a>
+<section class="section-content c-section" id="contact">
+    <div class="c-term">
+        <div class="c-term-bar"><span>~/contact</span><span class="c-term-dots" aria-hidden="true">[_][□][x]</span></div>
+        <div class="c-contact">
+            <h2 class="c-heading" id="contact-title"><span class="text-normal-red">//</span> {{ strings.contact.title | t(lang) }}</h2>
+            <div class="c-contact-grid">
+                <div class="c-contact-card" id="contact-mail">
+                    <p class="c-prompt">mail</p>
+                    <p>{{ strings.contact.mail | t(lang) }}</p>
+                    <a class="c-btn" href="mailto:{{ site.email }}">{{ site.email | replace("@", "<wbr>@") }}</a>
+                </div>
+                <div class="c-contact-card" id="contact-work">
+                    <p class="c-prompt">./collaborate.sh</p>
+                    <p>{{ strings.contact.work | t(lang) }}</p>
+                    <a class="c-btn" href="{{ site.formUrl }}">{{ strings.contact.work_link | t(lang) }}</a>
+                </div>
             </div>
         </div>
     </div>
 </section>
+</main>
 
 {% include "partials/footer.njk" %}
 
-<script src="/page/javascript/hamburger-menu.js"></script>
 <script src="/page/javascript/section-selector.js"></script>
 <script src="/page/javascript/overlay.js"></script>
 <script src="/page/javascript/class-ops.js"></script>

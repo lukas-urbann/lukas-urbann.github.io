@@ -41,6 +41,12 @@ projects:
   older_hide:
     cz: Skrýt starší projekty
     en: Hide older projects
+  more:
+    cz: víc
+    en: more
+  less:
+    cz: méně
+    en: less
 
 about:
   title:

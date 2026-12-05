@@ -1,43 +1,15 @@
 <footer class="c-footer">
     <div class="c-footer-wrapper">
-        <div>
-            <p class="font-black">#!/bin/bash</p>
-            <span class="text-sm text-normal-red">footer@urban-lukas.cz:~$</span>
-        </div>
-        <div class="c-footer-icons">
-            <div class="c-footer-icon c-contains-tooltip">
-                <span class="c-tooltip fancy-border">GitHub</span>
-                <a href="{{ site.social.github }}" aria-label="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i></a>
-            </div>
-            <div class="c-footer-icon c-contains-tooltip">
-                <span class="c-tooltip fancy-border">LinkedIn</span>
-                <a href="{{ site.social.linkedin }}" aria-label="LinkedIn"><i aria-hidden="true" class="fa-brands fa-linkedin"></i></a>
-            </div>
-            <div class="c-footer-icon c-contains-tooltip">
-                <span class="c-tooltip fancy-border">Itch.io</span>
-                <a href="{{ site.social.itch }}" aria-label="Itch.io"><i aria-hidden="true" class="fa-brands fa-itch-io"></i></a>
-            </div>
-            <div class="c-footer-icon c-contains-tooltip">
-                <span class="c-tooltip fancy-border">YouTube</span>
-                <a href="{{ site.social.youtube }}" aria-label="YouTube"><i aria-hidden="true" class="fa-brands fa-youtube"></i></a>
-            </div>
-            <div class="c-footer-icon c-contains-tooltip">
-                <span class="c-tooltip fancy-border">E-Mail</span>
-                <a href="mailto:{{ site.email }}" aria-label="E-Mail" onclick="show_notification('E-Mail: <a href=mailto:{{ site.email }}>{{ site.email }}</a>'); return false;"><i aria-hidden="true" class="fa-solid fa-envelope"></i></a>
-            </div>
-            <div class="c-footer-icon c-contains-tooltip">
-                <span class="c-tooltip fancy-border">CV</span>
-                <a href="{{ site.cv }}" target="_blank" aria-label="CV (PDF)"><i aria-hidden="true" class="fa-solid fa-file-lines"></i></a>
-            </div>
-        </div>
-        <div class="mt-4">
-            <p class="text-center mt-2">
-                <span class="text-normal-red"><i aria-hidden="true" class="fa-regular fa-copyright text-sm"></i>&nbsp;{{ build.year }}</span>&nbsp;<i
-                    aria-hidden="true" class="fa-solid fa-angle-right text-xs"></i><i
-                    aria-hidden="true" class="fa-solid fa-angle-right text-xs"></i>&nbsp;
-                <span class="text-[17px]">Lukáš Urban</span>
-            </p>
-            <p class="text-xs text-center" id="text-creds">{{ strings.footer.credits | t(lang) }}</p>
-        </div>
+        <p><span class="text-normal-red">footer@urban-lukas.cz:~$</span> ls ./links</p>
+        <ul class="c-footer-links">
+            <li><a href="{{ site.social.github }}">github</a></li>
+            <li><a href="{{ site.social.linkedin }}">linkedin</a></li>
+            <li><a href="{{ site.social.itch }}">itch.io</a></li>
+            <li><a href="{{ site.social.youtube }}">youtube</a></li>
+            <li><a href="mailto:{{ site.email }}" onclick="show_notification('E-Mail: <a href=mailto:{{ site.email }}>{{ site.email }}</a>'); return false;">e-mail</a></li>
+            <li><a href="{{ site.cv }}" target="_blank">cv.pdf</a></li>
+        </ul>
+        <p class="c-footer-copy"><span class="text-normal-red">&copy; {{ build.year }}</span> Lukáš Urban <span class="c-muted">// exit 0</span></p>
+        <p class="c-footer-creds" id="text-creds">{{ strings.footer.credits | t(lang) }}</p>
     </div>
 </footer>

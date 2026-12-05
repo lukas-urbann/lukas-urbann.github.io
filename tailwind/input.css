@@ -3,172 +3,255 @@
 @tailwind utilities;
 @tailwind variants;
 
-/* ---------- Layout ---------- */
+/*
+ * "Terminal" design: square boxes, 1px borders, monospace text, plain text links.
+ * Deliberately cheap to render: no backdrop-filter, no blur, no big shadows, the only animation is the cursor blink.
+ */
+
+/* ---------- Shared ---------- */
 .c-section {
-    @apply container mx-auto;
+    @apply container mx-auto px-2 pt-16 md:px-4;
 }
+
+.c-term {
+    @apply border border-term-line bg-dark-black;
+}
+
+.c-term-bar {
+    @apply flex justify-between gap-4 px-3 py-1 border-b border-term-line bg-term-bar text-xs text-term-muted;
+}
+
+.c-term-bar > span:first-child::before {
+    content: "\25A0  ";
+    @apply text-normal-red;
+}
+
+.c-prompt {
+    @apply text-sm text-term-muted;
+}
+
+.c-prompt::before {
+    content: "$ ";
+    @apply text-normal-red;
+}
+
+.c-muted {
+    @apply text-term-muted;
+}
+
+.c-heading {
+    @apply mb-4 font-bold text-2xl text-normal-white md:text-3xl;
+}
+
+/* [ link ] style button, inverts on hover. */
+.c-btn {
+    @apply inline-block mt-3 px-3 py-2 border border-normal-red text-normal-red break-words
+    hover:bg-normal-red hover:text-dark-black focus-visible:outline-none focus-visible:bg-normal-red focus-visible:text-dark-black;
+}
+
+.c-btn::before { content: "[ "; }
+.c-btn::after { content: " ]"; }
+
+/* Bracketed inline text links, e.g. [steam] [youtube]. */
+.c-intro-links a,
+.c-project-links a,
+.c-footer-links a {
+    @apply text-dark-white hover:bg-normal-red hover:text-dark-black focus-visible:outline-none focus-visible:bg-normal-red focus-visible:text-dark-black;
+}
+
+.c-intro-links a::before,
+.c-project-links a::before,
+.c-footer-links a::before { content: "["; @apply text-normal-red; }
+
+.c-intro-links a::after,
+.c-project-links a::after,
+.c-footer-links a::after { content: "]"; @apply text-normal-red; }
+
+.c-intro-links a:hover::before,
+.c-intro-links a:hover::after,
+.c-project-links a:hover::before,
+.c-project-links a:hover::after,
+.c-footer-links a:hover::before,
+.c-footer-links a:hover::after { @apply text-dark-black; }
 
 /* ---------- Navigation ---------- */
 .c-navbar {
-    @apply z-10 container mx-auto md:sticky md:top-0 md:px-4;
+    @apply sticky top-0 z-20 border-b border-term-line bg-dark-black;
 }
 
 .c-navbar-wrapper {
-    @apply fixed top-0 left-0 right-0 z-10 m-2 p-2 rounded-lg border border-black transition-all duration-300
-    md:relative md:top-2 md:inline-block md:w-auto md:mx-1 md:mr-auto md:rounded-xl;
+    @apply container mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-2 py-2 md:px-4;
 }
 
 .c-logo {
-    @apply inline-block p-2 text-xl text-normal-white md:py-1 md:text-lg;
+    @apply font-bold text-normal-red;
 }
 
-.c-menu-button {
-    @apply px-3 py-2 rounded-xl text-xl text-normal-white cursor-pointer transition-colors duration-150;
+.c-logo-path {
+    @apply text-term-cyan;
 }
 
 .c-navmenu {
-    @apply hidden fixed top-7 right-2 z-10 w-1/2 max-w-md mt-12 ml-auto p-4 rounded-xl border border-black text-center text-xl transition-all duration-300
-    md:relative md:top-2 md:left-0 md:right-0 md:inline-block md:w-auto md:m-0 md:mr-auto md:ml-3 md:p-1 md:text-lg;
-}
-
-.c-nav-flags {
-    @apply md:absolute md:top-0 md:-right-32 md:inline-block md:p-2 md:rounded-xl md:border border-black;
-}
-
-.c-flag-wrapper {
-    @apply py-1 rounded-lg transition-colors duration-150 md:size-8 md:p-0 md:my-0.5 md:mx-2 md:rounded-full;
-}
-
-.c-flag {
-    @apply size-8 mx-auto rounded-full cursor-pointer transition-all hover:scale-90 md:size-7 md:mt-0.5;
-}
-
-.c-nav-btn {
-    @apply my-1 py-1 rounded-lg transition-colors duration-150 md:inline-block md:mx-1;
+    @apply order-last flex flex-wrap items-center gap-x-1 gap-y-1 w-full -mx-2 text-sm lowercase
+    md:order-none md:w-auto md:mx-0 md:ml-auto md:text-base;
 }
 
 .c-nav-btn a {
-    @apply text-dark-white md:p-2 md:text-lg md:transition-colors md:duration-100;
+    @apply block px-2 text-dark-white hover:text-normal-red;
 }
 
-/* ---------- Tooltips ---------- */
-.c-contains-tooltip {
-    @apply relative inline-block;
+.c-nav-btn a::before { content: "./"; @apply text-term-muted; }
+
+.c-nav-btn.active-btn a {
+    @apply bg-normal-red text-dark-black;
 }
 
-.c-contains-tooltip .c-tooltip,
-.c-contains-reversed-tooltip .c-tooltip {
-    @apply absolute left-1/2 w-max p-2 rounded-xl border border-black bg-dark-black text-center text-normal-white
-    invisible opacity-0 scale-0 -translate-x-1/2 translate-y-4 pointer-events-none transition-all ease-in-out;
+.c-nav-btn.active-btn a::before { @apply text-dark-black; }
+
+.c-nav-langs {
+    @apply text-term-muted uppercase md:pl-3 md:border-l md:border-term-line;
 }
 
-.c-contains-tooltip .c-tooltip {
-    @apply bottom-full mb-2;
+.c-nav-langs a {
+    @apply px-1 hover:text-normal-red;
 }
 
-.c-contains-reversed-tooltip .c-tooltip {
-    @apply top-full;
-}
-
-.c-contains-tooltip:hover .c-tooltip {
-    @apply visible opacity-100 scale-100 -translate-y-1;
-}
-
-.c-contains-reversed-tooltip:hover .c-tooltip {
-    @apply visible opacity-100 scale-100 translate-y-1;
+.c-nav-langs a.is-active {
+    @apply text-normal-white underline decoration-normal-red underline-offset-4;
 }
 
 /* ---------- Introduction ---------- */
 .c-intro-grid {
-    @apply grid grid-flow-col grid-cols-1 grid-rows-2 h-3/4 md:mt-24 md:grid-flow-row md:grid-cols-2 md:grid-rows-1;
+    @apply grid grid-cols-1 md:grid-cols-5;
 }
 
 .c-intro-title {
-    @apply overflow-hidden p-4 rounded-t-lg border border-b-0 border-black bg-black
-    md:row-start-1 md:row-end-3 md:m-2 md:mr-0 md:rounded-r-none md:rounded-l-lg;
+    @apply p-5 md:col-span-3 md:p-10;
 }
 
-.c-intro-title > div {
-    @apply w-full h-full font-black text-7xl lg:text-8xl 2xl:text-9xl;
+.c-intro-name {
+    @apply mt-1 mb-6 text-normal-white text-sm md:text-base;
 }
 
-.c-intro-about {
-    @apply relative overflow-hidden p-4 rounded-b-lg border border-black bg-normal-red bg-cover font-semibold text-2xl
-    md:m-2 md:ml-0 md:rounded-l-none md:rounded-r-lg md:text-lg lg:text-3xl xl:text-4xl;
+.c-intro-title h1 {
+    @apply font-bold leading-tight text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl;
 }
 
-.c-intro-about p {
-    @apply absolute bottom-4;
+/* The magenta -> violet -> cyan gradient from the original design, used only on the two big headings. */
+#text-portfolio,
+.c-project-intro h2 {
+    background: linear-gradient(90deg, #c835a9 0%, #542fad 45%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.c-cursor {
+    @apply inline-block w-[0.5em] h-[0.9em] ml-2 align-baseline bg-normal-red;
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c-cursor { animation: none; }
+}
+
+.c-intro-text {
+    @apply mt-2 max-w-2xl text-lg md:text-xl;
+}
+
+.c-intro-links {
+    @apply flex flex-wrap gap-4 mt-8;
+}
+
+.c-intro-image {
+    @apply relative hidden border-l border-term-line md:col-span-2 md:block;
+}
+
+.c-intro-image img {
+    @apply absolute inset-0 size-full object-cover grayscale contrast-125 opacity-60;
+}
+
+/* Static scanlines + a red tint over the photo. Painted once, never animated. */
+.c-intro-image::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background:
+        repeating-linear-gradient(0deg, rgba(15, 17, 25, 0.45) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, rgba(247, 61, 61, 0.18), rgba(84, 47, 173, 0.25));
+}
+
+.c-intro-image figcaption {
+    @apply absolute bottom-0 right-0 z-10 px-2 py-1 border-l border-t border-term-line bg-dark-black text-xs text-term-muted;
 }
 
 /* ---------- Portfolio ---------- */
 .c-project-grid {
-    @apply grid grid-cols-1 auto-rows-fr gap-x-4 mx-2 md:grid-cols-2 lg:grid-cols-3;
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3;
 }
 
 .c-project-intro {
-    @apply relative h-96 my-4 p-4 rounded-lg border border-black;
+    @apply flex flex-col justify-center gap-3 p-6 border border-term-line bg-dark-black;
 }
 
 .c-project-intro h2 {
-    @apply absolute top-1/2 -translate-y-1/2 p-2 rounded-lg bg-black/40 font-black text-normal-white
-    text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl;
+    @apply font-bold leading-tight text-4xl xl:text-5xl;
 }
 
-.c-project-cover {
-    @apply relative overflow-hidden h-96 my-4 rounded-lg border border-black bg-center bg-cover;
+.c-project {
+    @apply flex flex-col border border-term-line bg-dark-black hover:border-normal-red;
 }
 
-.c-project-buttons {
-    @apply flex mt-2 ml-2;
+.c-project-head {
+    @apply flex items-baseline gap-3 px-3 py-2 border-b border-term-line;
 }
 
-.c-project-buttons a {
-    @apply relative size-12 mr-2 rounded-full border-2 border-white bg-dark-black/80 text-center text-white transition-all
-    hover:scale-110 hover:border-normal-red hover:text-normal-red;
+.c-project-num {
+    @apply text-xs text-term-muted;
 }
 
-.c-project-buttons i {
-    @apply absolute top-1/2 left-0 right-0 -translate-y-1/2 text-xl;
+.c-project-head h3 {
+    @apply font-bold text-normal-white truncate;
 }
 
-/*
- * Collapsed: a panel at the bottom of the card, at most 10rem tall.
- * Expanded (.c-project-description-full, toggled on click): covers the whole card.
- * "height: auto -> 100%" can't be animated, so the panel grows via min/max-height and its insets instead.
- */
-.c-project-description {
-    @apply absolute inset-x-0 bottom-0 h-max max-h-40 m-2 p-4 overflow-hidden rounded-lg border border-black bg-dark-black/90 text-dark-white
-    shadow-lg shadow-black cursor-pointer hover:bg-dark-black has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-normal-red
-    transition-[max-height,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)];
+.c-project:hover .c-project-head h3 {
+    @apply text-normal-red;
 }
 
-.c-project-description h3 {
-    @apply font-black text-xl text-normal-red;
+.c-project-img {
+    @apply w-full aspect-video object-cover border-b border-term-line;
 }
 
-.c-project-description h3 button {
-    @apply block w-full text-left cursor-pointer focus-visible:outline-none;
+.c-project-desc {
+    @apply flex-1 px-3 pt-3 text-sm leading-relaxed line-clamp-4;
 }
 
-.c-project-description p {
-    @apply text-lg;
+.c-project.is-open .c-project-desc {
+    @apply line-clamp-none;
 }
 
-/* Expanded: scrolls if the text is longer than the card, but without a scrollbar that pops in and shifts the layout. */
-.c-project-description-full {
-    @apply overflow-y-auto bg-dark-black;
-    scrollbar-width: none;
+.c-project-foot {
+    @apply flex flex-wrap items-center justify-between gap-2 px-3 py-3 text-sm;
 }
 
-.c-project-description-full::-webkit-scrollbar {
-    @apply hidden;
+.c-project-toggle {
+    @apply text-term-muted hover:text-normal-red focus-visible:outline-none focus-visible:text-normal-red;
+}
+
+.c-project-toggle::before { content: "[+] "; }
+.c-project.is-open .c-project-toggle::before { content: "[-] "; }
+
+.c-project-links {
+    @apply flex flex-wrap gap-3 ml-auto;
 }
 
 /* Older projects, collapsed under a "show more" button (native <details>, works without JavaScript). */
 .c-project-more > summary {
-    @apply flex items-center justify-center gap-2 w-max mx-auto my-4 px-6 py-3 rounded-xl border border-black bg-dark-black text-lg cursor-pointer select-none transition-colors
-    hover:text-normal-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-normal-red;
+    @apply block w-max mx-auto my-8 px-4 py-2 border border-term-line bg-dark-black cursor-pointer select-none
+    hover:border-normal-red hover:text-normal-red focus-visible:outline-none focus-visible:border-normal-red;
     list-style: none;
 }
 
@@ -176,13 +259,8 @@
     @apply hidden;
 }
 
-.c-project-more > summary i {
-    @apply transition-transform duration-300;
-}
-
-.c-project-more[open] > summary i {
-    @apply rotate-180;
-}
+.c-project-more > summary::before { content: "[+] "; @apply text-normal-red; }
+.c-project-more[open] > summary::before { content: "[-] "; }
 
 .c-project-more-open {
     @apply hidden;
@@ -196,112 +274,108 @@
     @apply hidden;
 }
 
-/* Smooth open / close of the older projects. Browsers without ::details-content / interpolate-size (e.g. Firefox) just open instantly. */
-.c-project-more {
-    interpolate-size: allow-keywords;
-}
-
-.c-project-more::details-content {
-    height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, content-visibility 0.4s allow-discrete;
-}
-
-.c-project-more[open]::details-content {
-    height: auto;
-    opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .c-project-more::details-content {
-        transition: none;
-    }
-}
-
 /* ---------- About me ---------- */
 .c-about {
-    @apply mx-2 p-8 rounded-lg border border-black bg-cover;
+    @apply grid grid-cols-1 gap-8 p-5 md:grid-cols-3 md:p-10;
 }
 
 .c-about-photo {
-    @apply relative aspect-square my-4 rounded-lg border-2 border-normal-red bg-center bg-cover md:w-2/3 md:m-8;
+    @apply relative self-start border border-term-line;
 }
 
-.c-about-badge {
-    @apply absolute -left-4 -bottom-4 p-2 rounded-xl border-2 border-black bg-yellow-300 text-xl text-black animate-bounce;
+.c-about-photo img {
+    @apply block w-full aspect-square object-cover;
+}
+
+.c-about-photo figcaption {
+    @apply px-2 py-1 border-t border-term-line text-sm text-normal-red;
+}
+
+.c-about > div {
+    @apply md:col-span-2;
 }
 
 .c-about-list {
-    @apply p-4 rounded-xl border border-black bg-black/70 text-lg;
+    @apply mt-2 space-y-2;
 }
 
-.c-about-list i {
-    @apply text-sm text-normal-red;
+.c-about-list li {
+    @apply relative pl-5;
+}
+
+.c-about-list li::before {
+    content: ">";
+    @apply absolute left-0 text-normal-red;
+}
+
+.c-about-list a,
+.c-contact a:not(.c-btn) {
+    @apply text-normal-red underline;
 }
 
 .c-skills {
-    @apply flex flex-wrap gap-2 mt-4;
+    @apply flex flex-wrap gap-2 mt-3;
 }
 
 .c-skills li {
-    @apply px-3 py-1 rounded-full border border-normal-red bg-black/70 text-sm;
+    @apply px-2 py-0.5 border border-term-line text-sm text-normal-white;
 }
 
 /* ---------- Contact ---------- */
-.c-contact-grid {
-    @apply grid grid-rows-2 grid-cols-2 mx-2;
+.c-contact {
+    @apply p-5 md:p-10;
 }
 
-.c-contact-title {
-    @apply col-span-2 my-4 px-4 py-12 rounded-xl border border-black bg-dark-black bg-cover bg-center text-center text-5xl;
+.c-contact-grid {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2;
 }
 
 .c-contact-card {
-    @apply relative rounded-xl border border-black bg-dark-black bg-cover text-sm md:text-lg;
+    @apply p-5 border border-term-line;
 }
 
-.c-contact-card > div {
-    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 p-2 rounded-lg border border-black bg-black/80 text-center md:p-6;
-}
-
-.c-contact-mail {
-    @apply inline-block mt-2 px-3 py-2 rounded-xl border border-normal-red text-xs text-normal-red transition-colors
-    hover:bg-normal-red hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:px-6 md:py-3 md:text-lg;
+.c-contact-card .c-prompt {
+    @apply mb-2;
 }
 
 /* ---------- Footer ---------- */
 .c-footer {
-    @apply relative clear-both container mx-auto my-4 p-2;
+    @apply container mx-auto px-2 py-16 md:px-4;
 }
 
 .c-footer-wrapper {
-    @apply mx-1 p-2 rounded-xl border border-black bg-dark-black;
+    @apply p-5 border border-term-line bg-dark-black text-sm;
 }
 
-.c-footer-icons {
-    @apply flex flex-wrap justify-center mt-4 text-center;
+.c-footer-links {
+    @apply flex flex-wrap gap-x-4 gap-y-2 mt-3;
 }
 
-.c-footer-icon {
-    @apply mx-3;
+.c-footer-copy {
+    @apply mt-6 text-normal-white;
 }
 
-.c-footer-icon a {
-    @apply text-2xl cursor-pointer hover:text-normal-red;
+.c-footer-creds {
+    @apply mt-1 text-xs text-term-muted;
 }
 
 /* ---------- Contact form ---------- */
 .c-form {
-    @apply relative container mx-auto bg-dark-black p-12 rounded-xl md:mt-12 w-full md:w-2/3 xl:w-1/2;
+    @apply relative container mx-auto w-full p-8 border border-term-line bg-dark-black md:mt-12 md:w-2/3 md:p-12 xl:w-1/2;
+}
+
+.c-form input,
+.c-form textarea {
+    @apply w-full mt-2 mb-4 p-2 border border-term-line bg-normal-black text-normal-white
+    focus:outline-none focus:border-normal-red;
 }
 
 .c-form input {
-    @apply w-full h-12 bg-dark-white text-normal-black border border-black rounded-xl mb-4 mt-2 p-2;
+    @apply h-12;
 }
 
 .c-form textarea {
-    @apply w-full bg-dark-white text-normal-black border border-black rounded-xl mb-4 mt-2 p-2 resize-none;
+    @apply resize-none;
 }
 
 .c-form label {
@@ -309,5 +383,5 @@
 }
 
 .c-form h1 {
-    @apply text-5xl text-center text-dark-white mb-12;
+    @apply mt-6 mb-12 text-center text-4xl font-bold text-normal-white;
 }

@@ -1,28 +1,21 @@
-const sections = Array.from(document.getElementsByClassName('section-content'))
-const navLi = Array.from(document.getElementsByClassName('nav-li'))
+// Highlights the nav link of the section currently on screen.
+const sections = Array.from(document.getElementsByClassName('section-content'));
+const navLi = Array.from(document.getElementsByClassName('nav-li'));
 
-let active_section = navLi[0]
-let active_index = 0
-let changed = false
+let activeIndex = -1;
 
-changeState(0)
-
-window.addEventListener('scroll', () => {
-    let totalHeight = 0;
+function updateActive() {
+    let index = 0;
     sections.forEach((sec, i) => {
-        totalHeight += sec.clientHeight
-        if (totalHeight >= window.scrollY + 100 && !changed) {
-            active_index = i
-            changed = true
-            changeState()
-        }
-    })
-    changed = false
-})
-
-function changeState() {
-    let i = active_index
-    active_section.classList.remove('active-btn')
-    active_section = navLi[i]
-    active_section.classList.add('active-btn')
+        if (sec.getBoundingClientRect().top <= window.innerHeight / 3) index = i;
+    });
+    // At the very bottom the last section may be too short to reach the top third.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = sections.length - 1;
+    if (index === activeIndex) return;
+    if (navLi[activeIndex]) navLi[activeIndex].classList.remove('active-btn');
+    activeIndex = index;
+    navLi[activeIndex].classList.add('active-btn');
 }
+
+updateActive();
+window.addEventListener('scroll', updateActive, { passive: true });

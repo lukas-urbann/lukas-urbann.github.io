@@ -18,26 +18,23 @@ pageTitle: Form
 {% include "partials/notification.njk" %}
 
 <div class="c-form">
-    <a class="hover:text-normal-red underline" href="/"><i class="fa-solid fa-angles-left"></i>&nbsp;<span id="form-back">{{ strings.form.back | t("cz") }}</span></a>
+    <a class="hover:text-normal-red underline" href="/">&lt;&lt;&nbsp;<span id="form-back">{{ strings.form.back | t("cz") }}</span></a>
     <h1 id="form-header">{{ strings.form.header | t("cz") }}</h1>
     <form action="../php/form-submit.php" method="POST" accept-charset="utf-8">
-        <label for="name"><i class="fa-solid fa-chevron-right text-normal-red"></i><i
-                class="fa-solid fa-chevron-right text-normal-red"></i>
+        <label for="name"><span class="text-normal-red">&gt;&gt;</span>
             &nbsp;<span id="form-name">{{ strings.form.name | t("cz") }}</span></label>
         <br>
-        <input placeholder="..." class="fancy-border" type="text" id="name" name="name" maxlength="100" required/>
+        <input placeholder="..." type="text" id="name" name="name" maxlength="100" required/>
         <br>
-        <label for="email"><i class="fa-solid fa-chevron-right text-normal-red"></i><i
-                class="fa-solid fa-chevron-right text-normal-red"></i>
+        <label for="email"><span class="text-normal-red">&gt;&gt;</span>
             &nbsp;<span id="form-email">{{ strings.form.email | t("cz") }}</span></label>
         <br>
-        <input placeholder="..." class="fancy-border" type="email" id="email" name="email" required/>
+        <input placeholder="..." type="email" id="email" name="email" required/>
         <br>
-        <label for="message"><i class="fa-solid fa-chevron-right text-normal-red"></i><i
-                class="fa-solid fa-chevron-right text-normal-red"></i>
+        <label for="message"><span class="text-normal-red">&gt;&gt;</span>
             &nbsp;<span id="form-message">{{ strings.form.message | t("cz") }}</span></label>
         <br>
-        <textarea placeholder="..." class="fancy-border" name="message" id="message" cols="30" rows="10" maxlength="5000"
+        <textarea placeholder="..." name="message" id="message" cols="30" rows="10" maxlength="5000"
                   required></textarea>
         <br>
         <div class="text-center">

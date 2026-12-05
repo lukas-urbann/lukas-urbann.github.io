@@ -1,15 +1,20 @@
-{# One portfolio card. Expects "project" (an entry from _data/projects.yaml) and "lang". #}
-{% set icons = { itch: "fa-itch-io", youtube: "fa-youtube", github: "fa-github", unity: "fa-unity", steam: "fa-steam" } %}
-{% set labels = { itch: "Itch.io", youtube: "YouTube", github: "GitHub", unity: "Unity Asset Store", steam: "Steam" } %}
+{# One portfolio card. Expects "project" (an entry from _data/projects.yaml), "num" (its position) and "lang". #}
+{% set labels = { itch: "itch.io", youtube: "youtube", github: "github", unity: "asset store", steam: "steam" } %}
 {% set title = project[lang.code].title %}
-<div class="c-project-cover" style="background-image: url(/page/img/projects/{{ project.image }});">
-    <div class="c-project-buttons">
-        {%- for type, url in project.links %}
-        <a href="{{ url }}" target="_blank" aria-label="{{ title }} – {{ labels[type] }}"><i aria-hidden="true" class="fa-brands {{ icons[type] }}"></i></a>
-        {%- endfor %}
-    </div>
-    <div class="c-project-description" onclick="toggleDescription(this)">
-        <h3><button type="button" aria-expanded="false">{{ title }}</button></h3>
-        <p>{{ project[lang.code].description }}</p>
-    </div>
-</div>
+<article class="c-project">
+    <header class="c-project-head">
+        <span class="c-project-num">{{ "0" if num < 10 }}{{ num }}</span>
+        <h3>{{ title }}</h3>
+    </header>
+    <img class="c-project-img" src="/page/img/projects/{{ project.image }}" alt="{{ title }}" loading="lazy" decoding="async" width="640" height="360"/>
+    <p class="c-project-desc">{{ project[lang.code].description }}</p>
+    <footer class="c-project-foot">
+        <button type="button" class="c-project-toggle" aria-expanded="false" onclick="toggleDescription(this)"
+                data-more="{{ strings.projects.more | t(lang) }}" data-less="{{ strings.projects.less | t(lang) }}">{{ strings.projects.more | t(lang) }}</button>
+        <span class="c-project-links">
+            {%- for type, url in project.links %}
+            <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ title }} – {{ labels[type] }}">{{ labels[type] }}</a>
+            {%- endfor %}
+        </span>
+    </footer>
+</article>
