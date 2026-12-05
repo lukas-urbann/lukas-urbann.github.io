@@ -55,23 +55,26 @@ about:
   thats_me:
     cz: To jsem já
     en: That's me
+  # One line each: keep these short.
   items:
     - cz: Jsem {age}letý programátor a vývojář her.
       en: I'm a {age}-year-old programmer and game developer.
-    - cz: Bakalářské studium softwarového inženýrství na <a href='https://fai.utb.cz/' class='text-normal-red underline'>UTB</a> jsem úspěšně dokončil, magisterské dokončím v roce 2028.
-      en: I successfully completed my bachelor's degree in software engineering at <a href='https://fai.utb.cz/' class='text-normal-red underline'>TBU</a>, and I will finish my master's degree in 2028.
-    - cz: Programuji od dětství – svou první hru jsem vytvořil v 6 letech v GameMakeru.
-      en: I've been programming since childhood – I made my first game at 6 in GameMaker.
-    - cz: Ve společnosti Polyperfect jsem pracoval jako programátor v Unity a podílel jsem se na hrách Polylithic a FFF i na asset packu Low Poly Animated Fantasy Creatures.
-      en: At Polyperfect I worked as a Unity programmer and contributed to the games Polylithic and FFF as well as the Low Poly Animated Fantasy Creatures asset pack.
-    - cz: Nejvíce jsem se věnoval singleplayerovým herním mechanikám, lokalizačnímu systému a questovému systému.
-      en: I mostly worked on singleplayer game mechanics, a localization system and a quest system.
-    - cz: Mám zkušenosti i s umělou inteligencí ve vývoji her – například s generativními 3D modely v mé bakalářské práci.
-      en: I also have experience with artificial intelligence in game development – for example generative 3D models in my bachelor's thesis.
+    - cz: Bc. softwarového inženýrství na <a href='https://fai.utb.cz/' class='text-normal-red underline'>UTB</a>, magistra dokončím 2028.
+      en: BSc in software engineering at <a href='https://fai.utb.cz/' class='text-normal-red underline'>TBU</a>, MSc due in 2028.
+    - cz: Programuji od dětství, první hru jsem udělal v 6 letech.
+      en: I've programmed since childhood, my first game at age 6.
+    - cz: Unity programátor ve společnosti Polyperfect (2023–2026).
+      en: Unity programmer at Polyperfect (2023–2026).
+    - cz: Projekty Polylithic, FFF a Low Poly Animated Fantasy Creatures.
+      en: Worked on Polylithic, FFF and Low Poly Animated Fantasy Creatures.
+    - cz: Singleplayer mechaniky, lokalizační a questový systém.
+      en: Singleplayer mechanics, localization and quest systems.
+    - cz: Generativní 3D modely v mé bakalářské práci.
+      en: Generative 3D models in my bachelor's thesis.
     - cz: Rád pracuji v týmu, programuji a navrhuji hry.
       en: I enjoy working in a team, programming and designing games.
     - cz: Jsem otevřený spolupráci a přijímám zakázky.
-      en: I am open to collaboration and accept commissions.
+      en: I'm open to collaboration and take commissions.
   # Skill groups: a label and its tags. Tags that are the same in both languages are written once as plain text.
   skills:
     - label:
