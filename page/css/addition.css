@@ -14,25 +14,42 @@ body {
 }
 
 
-/* SCROLLBAR */
+/* SCROLLBAR: square, flat, red thumb on a dark track with a 1px edge line. */
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 12px;
+    height: 12px;
 }
 
 ::-webkit-scrollbar-track {
     background-color: #0f1119;
+    border-left: 1px solid #3a3e52;
+    border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #f73d3d;
+    background-color: #f73d3d;
+    /* Transparent border + padding-box clip = a square thumb with a small gap to the track edges. */
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #ccc;
+    background-color: #ccc;
 }
 
-html {
-    scrollbar-color: #f73d3d #0f1119;
+::-webkit-scrollbar-corner {
+    background-color: #0f1119;
+}
+
+/*
+ * Standard scrollbar-color/-width are only for browsers without ::-webkit-scrollbar (Firefox):
+ * where both are supported, the standard properties win and bring back the browser's rounded default scrollbar.
+ */
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-color: #f73d3d #0f1119;
+    }
 }
 
 .unselectable {
