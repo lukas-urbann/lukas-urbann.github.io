@@ -88,7 +88,7 @@
 }
 
 .c-logo-path {
-    @apply text-term-cyan;
+    @apply text-term-amber;
 }
 
 .c-navmenu {
@@ -137,10 +137,10 @@
     @apply font-bold leading-tight text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl;
 }
 
-/* The magenta -> violet -> cyan gradient from the original design, used only on the two big headings. */
+/* Orange -> amber gradient, used only on the two big headings. */
 #text-portfolio,
 .c-project-intro h2 {
-    background: linear-gradient(90deg, #c835a9 0%, #542fad 45%, #00d4ff 100%);
+    background: linear-gradient(90deg, #ff5f2e 0%, #ff9f1c 50%, #ffd84d 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;

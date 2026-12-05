@@ -14,7 +14,7 @@ module.exports = {
         'term-line': '#3a3e52',
         'term-bar': '#161823',
         'term-muted': '#8a8fa6',
-        'term-cyan': '#00d4ff',
+        'term-amber': '#ff9f1c',
       },
       fontFamily: {
         mono: ['"JetBrains Mono"', 'ui-monospace', '"SF Mono"', 'SFMono-Regular', 'Menlo', 'Consolas', '"Liberation Mono"', 'monospace'],
