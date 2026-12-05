@@ -202,7 +202,7 @@
 }
 
 .c-project {
-    @apply flex flex-col border border-term-line bg-dark-black hover:border-normal-red;
+    @apply relative flex flex-col border border-term-line bg-dark-black hover:border-normal-red;
 }
 
 .c-project-head {
@@ -229,8 +229,21 @@
     @apply flex-1 px-3 pt-3 text-sm leading-relaxed line-clamp-4;
 }
 
+.c-project-panel {
+    @apply flex flex-1 flex-col bg-dark-black;
+}
+
 .c-project.is-open .c-project-desc {
     @apply line-clamp-none;
+}
+
+/*
+ * Expanded: the text panel (description + links) lifts out of the flow and grows upward over the image,
+ * so only this card's text grows and the card, and every other card in the grid, keeps its size.
+ * The JS pins the card's closed height (min-height) while it is open, so nothing collapses.
+ */
+.c-project.is-open .c-project-panel {
+    @apply absolute inset-x-0 bottom-0 z-10 max-h-[calc(100%-2.5rem)] overflow-y-auto border-t border-normal-red;
 }
 
 .c-project-foot {
