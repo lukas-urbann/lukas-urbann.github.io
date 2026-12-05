@@ -117,10 +117,8 @@ about:
         - cz: Agentní programování
           en: Agentic coding
         - Ollama
-        - Hunyuan3D-2
-        - FLUX.1
-        - cz: Generativní 3D modely
-          en: Generative 3D models
+        - cz: Generativní modely
+          en: Generative models
 
 contact:
   title:
