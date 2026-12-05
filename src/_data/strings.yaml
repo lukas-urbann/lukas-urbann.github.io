@@ -28,8 +28,8 @@ intro:
     cz: Vítej na<br>mém portfóliu.
     en: Welcome to my<br>portfolio.
   text:
-    cz: <span class='text-normal-red'>Věnuji se tvorbě videoher</span> a videohernímu designu. <span class='text-normal-red'>Je to má vášeň,</span> kterou si pěstuji od svého dětství.
-    en: <span class='text-normal-red'>I create video games</span> and work in game design. <span class='text-normal-red'>It's my passion,</span> which I've been cultivating since childhood.
+    cz: <span class='text-normal-red'>Jsem vývojář her a softwarový inženýr.</span> Věnuji se hernímu vývoji a programování obecně. <span class='text-normal-red'>Je to má vášeň,</span> kterou si pěstuji od svého dětství.
+    en: <span class='text-normal-red'>I'm a game developer and software engineer.</span> I work on game development and programming in general. <span class='text-normal-red'>It's my passion,</span> which I've been cultivating since childhood.
 
 projects:
   title:
@@ -170,8 +170,8 @@ meta:
     cz: Lukáš Urban – Portfolio herního vývojáře
     en: Lukáš Urban – Game Developer Portfolio
   description:
-    cz: Portfolio Lukáše Urbana – herního designéra a vývojáře. Hry, herní assety a projekty z game jamů, vytvořené hlavně v Unity a C#.
-    en: Portfolio of Lukáš Urban – video game designer and developer. Games, game assets and game jam projects, made mostly with Unity and C#.
+    cz: Portfolio Lukáše Urbana – herního vývojáře a softwarového inženýra. Hry, herní assety a projekty z game jamů, vytvořené hlavně v Unity a C#.
+    en: Portfolio of Lukáš Urban – game developer and software engineer. Games, game assets and game jam projects, made mostly with Unity and C#.
   form_description:
     cz: Kontaktní formulář – napište mi ohledně spolupráce nebo zakázky.
     en: Contact form – get in touch about a collaboration or a commission.
