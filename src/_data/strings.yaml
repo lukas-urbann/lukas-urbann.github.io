@@ -90,8 +90,8 @@ about:
           en: Quest systems
         - Game design
     - label:
-        cz: Programování a nástroje
-        en: Programming & tools
+        cz: Vývoj
+        en: Development
       items:
         - .NET
         - Bash
