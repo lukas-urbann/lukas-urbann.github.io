@@ -142,8 +142,8 @@ contact:
 
 footer:
   credits:
-    cz: Použité obrázky z webu <a class='text-normal-red' href='https://unsplash.com'>unsplash</a>. Kód webu je veřejně dostupný. Použité technologie webu jsou vypsané na repozitáři.
-    en: Used images are from <a class='text-normal-red' href='https://unsplash.com'>unsplash</a>. The code is publicly available. Web technologies used are listed on the repository.
+    cz: Použité obrázky z webu <a class='text-normal-red' href='https://unsplash.com'>unsplash</a>. Kód webu je veřejně dostupný. Použité technologie webu jsou vypsané v repozitáři.
+    en: Used images are from <a class='text-normal-red' href='https://unsplash.com'>unsplash</a>. The code is publicly available. Web technologies used are listed in the repository.
 
 # Stránka s články (src/articles.njk) a rozvržení jednoho článku (src/_includes/layouts/article.njk).
 articles:
@@ -210,7 +210,7 @@ form:
     en: E-Mail address is invalid.
   error_message:
     cz: Zpráva nesmí mít méně než 10 znaků.
-    en: The message must be no less than 10 characters.
+    en: The message must be at least 10 characters long.
   error_general:
     cz: Nalezeny chybně vyplněné údaje.
     en: Incorrect data found.
