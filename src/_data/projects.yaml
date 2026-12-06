@@ -112,6 +112,16 @@
     title: Farm Escapade
     description: One of my favorite games. The player finds himself in the role of a farmer on a wacky farm, where he must manage to make as much money and plant as many plants as possible while under time constraints.
 
+- image: audioblender.webp
+  links:
+    github: https://github.com/lukas-urbann/AudioBlender
+  cz:
+    title: AudioBlender
+    description: Jednoduchý audio mixér pro macOS, který žije v horní liště a umožňuje nastavit hlasitost každé aplikace zvlášť. Bez plateb a zbytečností, dělá jen jednu věc. Napsáno ve Swiftu jako malý vibecoding projekt s pomocí umělé inteligence.
+  en:
+    title: AudioBlender
+    description: A simple audio mixer for macOS that lives in the menu bar and lets you set the volume of each app separately. No payments or other nasty stuff, it just does one thing. Written in Swift as a small vibe-coded project with the help of AI.
+
 - image: DVZSCM.webp
   links:
     itch: https://redhavoc12.itch.io/den-v-zivote-skutecneho-ceskeho-manika
