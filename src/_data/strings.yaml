@@ -62,12 +62,12 @@ about:
   items:
     - cz: Jsem {age}letý programátor a vývojář her ze Zlína.
       en: I'm a {age}-year-old programmer and game developer from Zlín.
-    - cz: Mám bakaláře ze softwarového inženýrství (<a href='https://fai.utb.cz/' class='text-normal-red underline'>UTB</a>), magistra dokončím 2028.
-      en: I hold a BSc in software engineering (<a href='https://fai.utb.cz/' class='text-normal-red underline'>TBU</a>), my MSc will follow in 2028.
-    - cz: Tři roky jsem programoval v Unity ve společnosti Polyperfect.
-      en: I spent three years as a Unity programmer at Polyperfect.
+    - cz: Jsem bakalář softwarového inženýrství (<a href='https://fai.utb.cz/' class='text-normal-red underline'>UTB</a>), magistra dokončím v roce 2028.
+      en: I hold a BSc in software engineering (<a href='https://fai.utb.cz/' class='text-normal-red underline'>TBU</a>) and will finish my MSc in 2028.
     - cz: Ve WRTG Global s.r.o. nyní vyvíjím výukové aplikace pro školství.
       en: At WRTG Global s.r.o. I now build educational apps for schools.
+    - cz: Tři roky jsem programoval v Unity ve společnosti Polyperfect.
+      en: I spent three years as a Unity programmer at Polyperfect.
     - cz: Podílel jsem se na Polylithic, FFF, asset packách i jiných projektech.
       en: I worked on Polylithic, FFF, asset packs and various projects.
     - cz: Pracoval jsem na lokalizačním a questovém systému a dalších mechanikách.
