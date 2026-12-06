@@ -1,0 +1,75 @@
+---
+# The article list, one page per language (/articles/ and /cz/articles/). Articles themselves are in src/articles/.
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.url }}articles/index.html"
+langPath: articles/
+---
+<!DOCTYPE html>
+<html lang="{{ lang.htmlLang }}">
+
+<head>
+{% include "partials/lang-script.njk" %}
+{% set metaDescription = strings.articles.meta_description | t(lang) %}
+{% set fullTitle = site.title + " – " + (strings.articles.title | t(lang)) %}
+{% include "partials/head.njk" %}
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="{{ fullTitle }}"/>
+    <meta property="og:description" content="{{ metaDescription }}"/>
+    <meta property="og:url" content="{{ site.url }}{{ lang.url }}articles/"/>
+    <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}"/>
+    <link rel="canonical" href="{{ site.url }}{{ lang.url }}articles/"/>
+    {%- for other in site.languages %}
+    <link rel="alternate" hreflang="{{ other.htmlLang }}" href="{{ site.url }}{{ other.url }}articles/"/>
+    {%- endfor %}
+</head>
+<body class="overflow-x-hidden">
+{% include "partials/notification.njk" %}
+
+{% set navBase = lang.url %}
+{% set navActive = "articles" %}
+{% set navPath = "/articles" %}
+{% set langSuffix = "articles/" %}
+{% include "partials/nav.njk" %}
+
+<main class="c-section">
+    <div class="c-term">
+        <div class="c-term-bar"><span>~/articles</span><span class="c-term-dots" aria-hidden="true">[x]</span></div>
+        <div class="c-articles">
+            <p class="c-prompt">ls -t ./articles</p>
+            <h1 class="c-articles-title">{{ strings.articles.title | t(lang) }}<span class="c-cursor" aria-hidden="true"></span></h1>
+            <p class="c-articles-intro">{{ strings.articles.intro | t(lang) }}</p>
+            <p class="c-muted text-sm">total {{ collections.articles.length }}</p>
+
+            {% if collections.articles.length %}
+            <ol class="c-article-list">
+                {%- for post in collections.articles %}
+                <li>
+                    <a class="c-article-row" href="{{ post.url }}" hreflang="{{ (post.data.lang | language(site.languages)).htmlLang }}">
+                        <span class="c-article-meta">
+                            <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+                            {%- if post.data.lang != lang.code %} <span class="c-article-tag">{{ post.data.lang }}</span>{% endif %}
+                            {%- if post.data.draft %} <span class="c-article-tag is-draft">{{ strings.articles.draft | t(lang) }}</span>{% endif %}
+                        </span>
+                        <span class="c-article-name">{{ post.data.title }}</span>
+                        {%- if post.data.description %}
+                        <span class="c-article-desc">{{ post.data.description }}</span>
+                        {%- endif %}
+                        <span class="c-article-foot">{{ post.content | readingTime }} {{ strings.articles.minutes | t(lang) }}</span>
+                    </a>
+                </li>
+                {%- endfor %}
+            </ol>
+            {% else %}
+            <p class="mt-8">{{ strings.articles.empty | t(lang) }}</p>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+{% include "partials/footer.njk" %}
+</body>
+
+</html>

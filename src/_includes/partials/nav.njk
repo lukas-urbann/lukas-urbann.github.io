@@ -1,15 +1,21 @@
+{#- Top bar. Expects "lang". On pages other than the home page set "navBase" to the home URL (e.g. "/" or "/cz/")
+    so the section links jump back to the home page, and "navActive" to "articles" to highlight that item.
+    "langSuffix" (optional) is added to each language's home URL in the language switch, e.g. "articles/". -#}
+{%- set navBase = navBase or "" -%}
 <nav class="c-navbar" id="nav-bar">
     <div class="c-navbar-wrapper unselectable">
-        <a class="c-logo" href="#">lukas<span class="text-dark-white">@</span>urban<span class="text-dark-white">:</span><span class="c-logo-path">~</span><span class="text-dark-white">$</span></a>
+        <a class="c-logo" href="{{ navBase or '#' }}">lukas<span class="text-dark-white">@</span>urban<span class="text-dark-white">:</span><span class="c-logo-path">~{{ navPath }}</span><span class="text-dark-white">$</span></a>
         <ul class="c-navmenu" id="nav-menu-list">
-            <li class="nav-li c-nav-btn" id="nav-btn-li-intro"><a href="#">{{ strings.nav.intro | t(lang) }}</a></li>
-            <li class="nav-li c-nav-btn" id="nav-btn-li-portfolio"><a href="#portfolio">{{ strings.nav.portfolio | t(lang) }}</a></li>
-            <li class="nav-li c-nav-btn" id="nav-btn-li-about"><a href="#about-me">{{ strings.nav.about | t(lang) }}</a></li>
-            <li class="nav-li c-nav-btn" id="nav-btn-li-contact"><a href="#contact">{{ strings.nav.contact | t(lang) }}</a></li>
+            {#- The four .nav-li items are highlighted by section-selector.js in the order of the home page sections. #}
+            <li class="nav-li c-nav-btn" id="nav-btn-li-intro"><a href="{{ navBase or '#' }}">{{ strings.nav.intro | t(lang) }}</a></li>
+            <li class="nav-li c-nav-btn" id="nav-btn-li-portfolio"><a href="{{ navBase }}#portfolio">{{ strings.nav.portfolio | t(lang) }}</a></li>
+            <li class="nav-li c-nav-btn" id="nav-btn-li-about"><a href="{{ navBase }}#about-me">{{ strings.nav.about | t(lang) }}</a></li>
+            <li class="nav-li c-nav-btn" id="nav-btn-li-contact"><a href="{{ navBase }}#contact">{{ strings.nav.contact | t(lang) }}</a></li>
+            <li class="c-nav-btn{% if navActive == 'articles' %} active-btn{% endif %}" id="nav-btn-li-articles"><a href="{{ lang.url }}articles/">{{ strings.nav.articles | t(lang) }}</a></li>
         </ul>
         <div class="c-nav-langs" id="nav-flags">
             {%- for other in site.languages %}
-            <a class="{% if other.code == lang.code %}is-active{% endif %}" id="flag-{{ other.code }}" href="{{ other.url }}" hreflang="{{ other.htmlLang }}"
+            <a class="{% if other.code == lang.code %}is-active{% endif %}" id="flag-{{ other.code }}" href="{{ other.url }}{{ langSuffix }}" hreflang="{{ other.htmlLang }}"
                title="{{ strings.flags[other.code] | t(lang) }}" onclick="setLanguage('{{ other.code }}')">{{ other.code }}</a>
             {%- if not loop.last %}<span aria-hidden="true">/</span>{% endif %}
             {%- endfor %}

@@ -1,0 +1,66 @@
+---
+# Layout of one article (src/articles/*.md). The page language comes from the post's "lang" (en / cz).
+---
+{%- set lang = lang | language(site.languages) -%}
+{%- set langKeep = true -%}
+<!DOCTYPE html>
+<html lang="{{ lang.htmlLang }}">
+
+<head>
+{% include "partials/lang-script.njk" %}
+{% set metaDescription = description %}
+{% set fullTitle = title + " – " + site.title %}
+{% include "partials/head.njk" %}
+    <meta property="og:type" content="article"/>
+    <meta property="og:title" content="{{ title }}"/>
+    {%- if description %}
+    <meta property="og:description" content="{{ description }}"/>
+    {%- endif %}
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}"/>
+    <meta property="og:image" content="{{ site.url }}{{ image or site.ogImage }}"/>
+    <meta property="og:locale" content="{{ 'cs_CZ' if lang.code == 'cz' else 'en_US' }}"/>
+    <meta property="article:published_time" content="{{ page.date | isoDate }}"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}"/>
+    {%- if draft %}
+    <meta name="robots" content="noindex"/>
+    {%- endif %}
+</head>
+<body class="overflow-x-hidden">
+{% include "partials/notification.njk" %}
+
+{% set navBase = lang.url %}
+{% set navActive = "articles" %}
+{% set navPath = "/articles" %}
+{% set langSuffix = "articles/" %}
+{% include "partials/nav.njk" %}
+
+<main class="c-section">
+    <article class="c-term">
+        <div class="c-term-bar"><span>~/articles/{{ page.fileSlug }}.md</span><span class="c-term-dots" aria-hidden="true">[x]</span></div>
+        <div class="c-post">
+            <p class="c-post-back"><a href="{{ lang.url }}articles/">cd ..</a> <span class="c-muted">// {{ strings.articles.back | t(lang) }}</span></p>
+            <header class="c-post-head">
+                <p class="c-prompt">cat {{ page.fileSlug }}.md</p>
+                <h1 class="c-post-title">{{ title }}</h1>
+                {%- if description %}
+                <p class="c-post-desc">{{ description }}</p>
+                {%- endif %}
+                <p class="c-post-meta">
+                    <time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate }}</time>
+                    <span aria-hidden="true">·</span> {{ content | readingTime }} {{ strings.articles.minutes | t(lang) }}
+                    {%- if draft %} <span class="c-article-tag is-draft">{{ strings.articles.draft | t(lang) }}</span>{% endif %}
+                </p>
+            </header>
+            <div class="c-prose">
+{{ content }}
+            </div>
+            <p class="c-post-end"><span class="c-muted">-- EOF --</span> <a class="c-btn" href="{{ lang.url }}articles/">{{ strings.articles.back | t(lang) }}</a></p>
+        </div>
+    </article>
+</main>
+
+{% include "partials/footer.njk" %}
+</body>
+
+</html>

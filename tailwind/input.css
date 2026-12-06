@@ -139,13 +139,15 @@
 
 /* Two-part gradient: the intro heading runs red -> orange and the projects heading carries on orange -> gold. */
 #text-portfolio,
+.c-articles-title,
 .c-project-intro h2 {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-#text-portfolio {
+#text-portfolio,
+.c-articles-title {
     background-image: linear-gradient(90deg, #f73d3d 0%, #ff8a3d 100%);
 }
 
@@ -375,6 +377,201 @@
 
 .c-contact-card .c-prompt {
     @apply mb-2;
+}
+
+/* ---------- Articles: list (src/articles.njk) ---------- */
+.c-articles {
+    @apply p-5 md:p-10;
+}
+
+.c-articles-title {
+    @apply mt-1 font-bold leading-tight text-4xl sm:text-5xl;
+}
+
+.c-articles-intro {
+    @apply mt-4 mb-2 max-w-2xl text-lg;
+}
+
+.c-article-list {
+    @apply mt-8 border-t border-term-line;
+}
+
+/* One row per post; the whole row is the link. Hover only changes colors, nothing moves. */
+.c-article-row {
+    @apply grid gap-1 py-5 border-b border-term-line md:grid-cols-[11rem_1fr] md:gap-x-6
+    hover:bg-normal-black focus-visible:outline-none focus-visible:bg-normal-black;
+}
+
+.c-article-meta {
+    @apply text-sm text-term-muted md:row-span-3 md:pl-3;
+}
+
+.c-article-meta time::before {
+    content: "> ";
+    @apply text-normal-red;
+}
+
+.c-article-tag {
+    @apply ml-1 px-1 border border-term-line text-xs uppercase;
+}
+
+.c-article-tag.is-draft {
+    @apply border-normal-red text-normal-red;
+}
+
+.c-article-name {
+    @apply font-bold text-xl text-normal-white md:text-2xl;
+}
+
+.c-article-row:hover .c-article-name,
+.c-article-row:focus-visible .c-article-name {
+    @apply text-normal-red;
+}
+
+.c-article-desc {
+    @apply max-w-3xl;
+}
+
+.c-article-foot {
+    @apply text-xs text-term-muted;
+}
+
+/* ---------- Articles: one post (src/_includes/layouts/article.njk) ---------- */
+.c-post {
+    @apply p-5 md:p-10;
+}
+
+.c-post-back a,
+.c-post-end a:not(.c-btn) {
+    @apply text-dark-white hover:bg-normal-red hover:text-dark-black;
+}
+
+.c-post-back a::before { content: "["; @apply text-normal-red; }
+.c-post-back a::after { content: "]"; @apply text-normal-red; }
+.c-post-back a:hover::before,
+.c-post-back a:hover::after { @apply text-dark-black; }
+
+.c-post-head {
+    @apply mt-8 pb-6 mb-8 border-b border-dashed border-term-line;
+}
+
+.c-post-title {
+    @apply mt-2 font-bold leading-tight text-3xl text-normal-white sm:text-4xl lg:text-5xl;
+}
+
+.c-post-desc {
+    @apply mt-4 max-w-3xl text-lg;
+}
+
+.c-post-meta {
+    @apply mt-4 text-sm text-term-muted;
+}
+
+.c-post-end {
+    @apply flex flex-wrap items-center gap-4 mt-12 pt-6 border-t border-dashed border-term-line;
+}
+
+.c-post-end .c-btn {
+    @apply mt-0;
+}
+
+/* Text written in Markdown. Kept to a readable line length. */
+.c-prose {
+    @apply max-w-3xl leading-relaxed;
+}
+
+.c-prose > * + * {
+    @apply mt-5;
+}
+
+.c-prose h2,
+.c-prose h3,
+.c-prose h4 {
+    @apply mt-10 font-bold leading-snug text-normal-white;
+}
+
+.c-prose h2 { @apply text-2xl; }
+.c-prose h3 { @apply text-xl; }
+.c-prose h4 { @apply text-lg; }
+
+.c-prose h2::before { content: "## "; @apply text-normal-red; }
+.c-prose h3::before { content: "### "; @apply text-normal-red; }
+.c-prose h4::before { content: "#### "; @apply text-normal-red; }
+
+.c-prose a {
+    @apply text-normal-red underline underline-offset-2 hover:bg-normal-red hover:text-dark-black hover:no-underline;
+}
+
+.c-prose strong {
+    @apply text-normal-white;
+}
+
+.c-prose em {
+    @apply text-term-amber not-italic;
+}
+
+.c-prose ul > li,
+.c-prose ol > li {
+    @apply relative pl-6;
+}
+
+.c-prose li + li {
+    @apply mt-2;
+}
+
+.c-prose ul > li::before {
+    content: ">";
+    @apply absolute left-0 text-normal-red;
+}
+
+.c-prose ol {
+    counter-reset: prose-list;
+}
+
+.c-prose ol > li {
+    counter-increment: prose-list;
+}
+
+.c-prose ol > li::before {
+    content: counter(prose-list) ".";
+    @apply absolute left-0 text-normal-red;
+}
+
+.c-prose blockquote {
+    @apply pl-4 border-l-2 border-normal-red text-normal-white;
+}
+
+.c-prose code {
+    @apply px-1 bg-normal-black text-term-amber;
+}
+
+.c-prose pre {
+    @apply p-4 overflow-x-auto border border-term-line bg-normal-black text-sm leading-normal;
+}
+
+.c-prose pre code {
+    @apply p-0 bg-transparent text-dark-white;
+}
+
+.c-prose img {
+    @apply block max-w-full h-auto border border-term-line;
+}
+
+.c-prose hr {
+    @apply my-10 border-0 border-t border-dashed border-term-line;
+}
+
+.c-prose table {
+    @apply w-full border-collapse text-sm;
+}
+
+.c-prose th,
+.c-prose td {
+    @apply px-3 py-2 border border-term-line text-left;
+}
+
+.c-prose th {
+    @apply bg-term-bar text-normal-white;
 }
 
 /* ---------- Footer ---------- */

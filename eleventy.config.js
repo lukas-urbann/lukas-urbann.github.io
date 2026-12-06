@@ -39,8 +39,33 @@ module.exports = function (eleventyConfig) {
         return String(entry[code]).replace(/\{(age|year)\}/g, (_, key) => build[key]);
     });
 
+    // ---------- Articles (src/articles/*.md) ----------
+    // Drafts (draft: true) are shown while you run "npm run dev", but never in the real build.
+    const showDrafts = process.env.ELEVENTY_RUN_MODE === "serve";
+    eleventyConfig.addGlobalData("showDrafts", showDrafts);
+
+    // Newest first.
+    eleventyConfig.addCollection("articles", (api) =>
+        api.getFilteredByGlob("src/articles/*.md")
+            .filter((post) => showDrafts || !post.data.draft)
+            .sort((a, b) => b.date - a.date));
+
+    // 2026-12-05 (terminal style, same in both languages).
+    eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString().slice(0, 10));
+
+    // Rough reading time in minutes (~200 words per minute), at least 1.
+    eleventyConfig.addFilter("readingTime", (html) => {
+        const words = String(html).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.round(words / 200));
+    });
+
+    // Language entry from site.yaml by its code ("en" / "cz").
+    eleventyConfig.addFilter("language", (code, languages) => languages.find((l) => l.code === code) || languages[0]);
+
     return {
         dir: { input: "src", output: "_site" },
         htmlTemplateEngine: "njk",
+        // Articles are plain Markdown: {{ }} inside a post (e.g. in code) is shown as-is, not run as a template.
+        markdownTemplateEngine: false,
     };
 };

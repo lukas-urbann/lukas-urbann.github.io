@@ -14,6 +14,9 @@ nav:
   contact:
     cz: Kontakt
     en: Contact
+  articles:
+    cz: Články
+    en: Articles
 
 flags:
   cz:
@@ -141,6 +144,33 @@ footer:
   credits:
     cz: Použité obrázky z webu <a class='text-normal-red' href='https://unsplash.com'>unsplash</a>. Kód webu je veřejně dostupný. Použité technologie webu jsou vypsané na repozitáři.
     en: Used images are from <a class='text-normal-red' href='https://unsplash.com'>unsplash</a>. The code is publicly available. Web technologies used are listed on the repository.
+
+# Stránka s články (src/articles.njk) a rozvržení jednoho článku (src/_includes/layouts/article.njk).
+articles:
+  title:
+    cz: Články
+    en: Articles
+  intro:
+    cz: Myšlenky, poznámky a věci, které jsem se naučil při vývoji her.
+    en: Thoughts, notes and things I've learned while making games.
+  meta_description:
+    cz: Články a poznámky Lukáše Urbana o vývoji her, Unity a C#.
+    en: Articles and notes by Lukáš Urban about game development, Unity and C#.
+  empty:
+    cz: Zatím tu nic není. Brzy něco napíšu.
+    en: Nothing here yet. I'll write something soon.
+  read:
+    cz: číst
+    en: read
+  minutes:
+    cz: min čtení
+    en: min read
+  back:
+    cz: všechny články
+    en: all articles
+  draft:
+    cz: koncept
+    en: draft
 
 ui:
   close:
