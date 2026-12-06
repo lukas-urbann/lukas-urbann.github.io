@@ -11,21 +11,7 @@ pageTitle: Main
 <html lang="{{ lang.htmlLang }}">
 
 <head>
-    <script>
-        // Remember the chosen language; send returning Czech visitors from "/" to "/cz/".
-        // (try/catch: storage can be blocked, e.g. in some private windows - the page then just doesn't remember.)
-        function setLanguage(code) {
-            try { localStorage.setItem("language", code); } catch (e) {}
-        }
-        (function () {
-            var saved = null;
-            try { saved = localStorage.getItem("language"); } catch (e) {}
-            {%- if lang.url == "/" %}
-            if (saved === "cz") { location.replace("/cz/" + location.hash); return; }
-            {%- endif %}
-            setLanguage("{{ lang.code }}");
-        })();
-    </script>
+{% include "partials/lang-script.njk" %}
 {% set metaDescription = strings.meta.description | t(lang) %}
 {% set fullTitle = strings.meta.title | t(lang) %}
 {% include "partials/head.njk" %}

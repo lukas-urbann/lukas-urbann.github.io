@@ -1,0 +1,19 @@
+    <script>
+        // Remember the chosen language; send returning Czech visitors from the English page to its Czech twin.
+        // Expects "lang" and optionally "langPath" (the part after the language prefix, e.g. "articles/").
+        // With "langKeep" set (an article, which exists in one language only) it neither redirects nor saves anything.
+        // (try/catch: storage can be blocked, e.g. in some private windows - the page then just doesn't remember.)
+        function setLanguage(code) {
+            try { localStorage.setItem("language", code); } catch (e) {}
+        }
+        {%- if not langKeep %}
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("language"); } catch (e) {}
+            {%- if lang.url == "/" %}
+            if (saved === "cz") { location.replace("/cz/{{ langPath }}" + location.hash); return; }
+            {%- endif %}
+            setLanguage("{{ lang.code }}");
+        })();
+        {%- endif %}
+    </script>
