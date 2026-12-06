@@ -55,36 +55,28 @@ about:
   thats_me:
     cz: To jsem já
     en: That's me
-  # One line each: keep these short.
+  # CV style, one line each: keep these short.
   items:
-    - cz: Jsem {age}letý programátor a vývojář her.
-      en: I'm a {age}-year-old programmer and game developer.
-    - cz: Bc. softwarového inženýrství na <a href='https://fai.utb.cz/' class='text-normal-red underline'>UTB</a>, magistra dokončím 2028.
-      en: BSc in software engineering at <a href='https://fai.utb.cz/' class='text-normal-red underline'>TBU</a>, MSc due in 2028.
-    - cz: Programuji od dětství, první hru jsem udělal v 6 letech.
-      en: I've programmed since childhood, my first game at age 6.
-    - cz: Unity programátor ve společnosti Polyperfect (2023–2026).
-      en: Unity programmer at Polyperfect (2023–2026).
-    - cz: Projekty Polylithic, FFF a Low Poly Animated Fantasy Creatures.
-      en: Worked on Polylithic, FFF and Low Poly Animated Fantasy Creatures.
-    - cz: Testování a podpora hráčů, diagnostika a opravy chyb.
-      en: "Testing and player support: diagnosing and fixing bugs."
-    - cz: Singleplayer mechaniky, lokalizační a questový systém.
-      en: Singleplayer mechanics, localization and quest systems.
-    - cz: Generativní 3D modely v mé bakalářské práci.
-      en: Generative 3D models in my bachelor's thesis.
-    - cz: Vítěz Game Jam Zlín čtyři roky po sobě (2023–2026).
-      en: Winner of Game Jam Zlín four years in a row (2023–2026).
-    - cz: "Bohemia Game Jam 2026: 2. místo se hrou Vykolejen."
-      en: "Bohemia Game Jam 2026: 2nd place with Vykolejen."
-    - cz: Doma provozuji vlastní server (OpenMediaVault) i lokální LLM.
-      en: I run a home server (OpenMediaVault) and local LLMs.
-    - cz: Angličtina na pokročilé úrovni (FCE, Cambridge 2021).
-      en: Advanced English (FCE, Cambridge 2021).
-    - cz: Rád pracuji v týmu, programuji a navrhuji hry.
-      en: I enjoy working in a team, programming and designing games.
-    - cz: Jsem otevřený spolupráci a přijímám zakázky.
-      en: I'm open to collaboration and take commissions.
+    - cz: "{age}letý programátor a vývojář her · Zlín"
+      en: "{age}-year-old programmer and game developer · Zlín"
+    - cz: Bc. softwarové inženýrství, <a href='https://fai.utb.cz/' class='text-normal-red underline'>UTB</a> Zlín · magisterské studium do 2028
+      en: BSc software engineering, <a href='https://fai.utb.cz/' class='text-normal-red underline'>TBU</a> Zlín · MSc due in 2028
+    - cz: Unity programátor, Polyperfect (2023–2026)
+      en: Unity programmer, Polyperfect (2023–2026)
+    - cz: "Projekty: Polylithic, FFF, Low Poly Animated Fantasy Creatures"
+      en: "Projects: Polylithic, FFF, Low Poly Animated Fantasy Creatures"
+    - cz: Lokalizační a questový systém, singleplayer mechaniky, Steamworks
+      en: Localization and quest systems, singleplayer mechanics, Steamworks
+    - cz: Testování, podpora hráčů, diagnostika a opravy chyb
+      en: Testing, player support, bug diagnosis and fixes
+    - cz: Vítěz Game Jam Zlín 2023–2026 · 2. místo Bohemia Game Jam 2026
+      en: Winner of Game Jam Zlín 2023–2026 · 2nd place at Bohemia Game Jam 2026
+    - cz: Domácí server (OpenMediaVault), lokální LLM (Ollama)
+      en: Home server (OpenMediaVault), local LLMs (Ollama)
+    - cz: Angličtina – pokročilá (FCE, Cambridge 2021)
+      en: English – advanced (FCE, Cambridge 2021)
+    - cz: Otevřený spolupráci a zakázkám
+      en: Open to collaboration and commissions
   # Skill groups: a label and its tags. Tags that are the same in both languages are written once as plain text.
   skills:
     - label:
