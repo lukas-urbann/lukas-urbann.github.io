@@ -65,6 +65,12 @@ body {
     -webkit-app-region: no-drag;
 }
 
+/* Articles are meant to be read, quoted and copied: allow selecting their text. */
+.c-post, .c-post *, .c-post *::after, .c-post *::before {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .too-small-text {
     visibility: hidden;
     display: none;
