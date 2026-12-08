@@ -65,8 +65,12 @@ body {
     -webkit-app-region: no-drag;
 }
 
-/* Articles are meant to be read, quoted and copied: allow selecting their text. */
-.c-post, .c-post *, .c-post *::after, .c-post *::before {
+/* Articles are meant to be read, quoted and copied: only the text from the title to the end of the content is selectable
+   (not the "cd .." link, the "$ cat" line or the footer line, which are decoration). */
+.c-post-title, .c-post-title *,
+.c-post-desc, .c-post-desc *,
+.c-post-meta, .c-post-meta *,
+.c-prose, .c-prose *, .c-prose *::after, .c-prose *::before {
     -webkit-user-select: text;
     user-select: text;
 }
