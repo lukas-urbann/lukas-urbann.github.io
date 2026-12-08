@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "description": "Personal portfolio",
   "scripts": {
-    "build": "npm run build:html && npm run build:css",
+    "build": "npm run build:css && npm run build:html",
     "build:html": "eleventy",
     "build:css": "tailwindcss -i tailwind/input.css -o _site/page/css/tailwind.css --minify",
     "dev": "run-p dev:*",
