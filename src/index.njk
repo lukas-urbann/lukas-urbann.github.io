@@ -53,7 +53,7 @@ pageTitle: Main
                 </p>
             </div>
             <figure class="c-intro-image">
-                <img src="/page/img/header.webp" alt="" width="2000" height="2500" fetchpriority="high"/>
+                <img src="{{ '/page/img/header.webp' | bust }}" alt="" width="2000" height="2500" fetchpriority="high"/>
                 <figcaption>header.webp</figcaption>
             </figure>
         </div>
@@ -94,7 +94,7 @@ pageTitle: Main
         <div class="c-term-bar"><span>~/about_me</span><span class="c-term-dots" aria-hidden="true">[x]</span></div>
         <div class="c-about">
             <figure class="c-about-photo">
-                <img src="/page/img/me.webp" alt="{{ site.title }}" width="1000" height="1000" loading="lazy" decoding="async"/>
+                <img src="{{ '/page/img/me.webp' | bust }}" alt="{{ site.title }}" width="1000" height="1000" loading="lazy" decoding="async"/>
                 <figcaption id="text-thats-me">^ {{ strings.about.thats_me | t(lang) }}</figcaption>
             </figure>
             <div>
@@ -152,9 +152,9 @@ pageTitle: Main
 
 {% include "partials/footer.njk" %}
 
-<script src="/page/javascript/section-selector.js"></script>
-<script src="/page/javascript/overlay.js"></script>
-<script src="/page/javascript/class-ops.js"></script>
+<script src="{{ '/page/javascript/section-selector.js' | bust }}"></script>
+<script src="{{ '/page/javascript/overlay.js' | bust }}"></script>
+<script src="{{ '/page/javascript/class-ops.js' | bust }}"></script>
 </body>
 
 </html>

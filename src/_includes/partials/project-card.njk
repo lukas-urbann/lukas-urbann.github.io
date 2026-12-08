@@ -6,7 +6,7 @@
         <span class="c-project-num">{{ "0" if num < 10 }}{{ num }}</span>
         <h3>{{ title }}</h3>
     </header>
-    <img class="c-project-img" src="/page/img/projects/{{ project.image }}" alt="{{ title }}" loading="lazy" decoding="async" width="640" height="360"/>
+    <img class="c-project-img" src="{{ ("/page/img/projects/" + project.image) | bust }}" alt="{{ title }}" loading="lazy" decoding="async" width="640" height="360"/>
     <div class="c-project-panel">
     <p class="c-project-desc">{{ project[lang.code].description }}</p>
     <footer class="c-project-foot">
