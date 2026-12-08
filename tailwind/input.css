@@ -394,7 +394,7 @@
 }
 
 .c-articles-intro {
-    @apply mt-4 mb-2 max-w-2xl text-lg;
+    @apply mt-4 mb-2 max-w-3xl text-lg;
 }
 
 .c-articles-note {
