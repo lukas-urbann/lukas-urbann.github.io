@@ -21,6 +21,11 @@
     @apply flex justify-between gap-4 px-3 py-1 border-b border-term-line bg-term-bar text-xs text-term-muted;
 }
 
+/* The [x] in the window title bars: turns accent red on hover. */
+.c-term-dots:hover {
+    @apply text-normal-red;
+}
+
 .c-term-bar > span:first-child::before {
     content: "\25A0  ";
     @apply text-normal-red;

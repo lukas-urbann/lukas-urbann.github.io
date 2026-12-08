@@ -6,7 +6,7 @@ function page($title_html, $body_html, $after_html, $button_onclick)
     include('../html/upper.html');
     echo "<main class='c-form-page'>
             <div class='c-term'>
-              <div class='c-term-bar'><span>~/contact_form</span><span aria-hidden='true'>[x]</span></div>
+              <div class='c-term-bar'><span>~/contact_form</span><span class='c-term-dots' aria-hidden='true'>[x]</span></div>
               <div class='c-form c-form-result'>
                 <h1 class='c-heading'><span class='text-normal-red'>//</span> $title_html</h1>
                 <p class='c-form-result-body'>$body_html</p>
