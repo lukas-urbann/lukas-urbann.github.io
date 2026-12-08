@@ -4,7 +4,7 @@
 {%- set navBase = navBase or "" -%}
 <nav class="c-navbar" id="nav-bar">
     <div class="c-navbar-wrapper unselectable">
-        <a class="c-logo" href="{{ navBase or '#' }}">lukas<span class="text-dark-white">@</span>urban<span class="text-dark-white">:</span><span class="c-logo-path">~{{ navPath }}</span><span class="text-dark-white">$</span></a>
+        <a class="c-logo" href="{{ navBase or '#' }}">lukas<span class="text-dark-white">@</span>urban<span class="text-dark-white">:</span><span class="c-logo-path" id="nav-path">~{{ navPath }}</span><span class="text-dark-white">$</span></a>
         <ul class="c-navmenu" id="nav-menu-list">
             {#- The four .nav-li items are highlighted by section-selector.js in the order of the home page sections. #}
             <li class="nav-li c-nav-btn" id="nav-btn-li-intro"><a href="{{ navBase or '#' }}">{{ strings.nav.intro | t(lang) }}</a></li>

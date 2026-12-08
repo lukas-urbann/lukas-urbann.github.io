@@ -1,6 +1,7 @@
-// Highlights the nav link of the section currently on screen.
+// Highlights the nav link of the section currently on screen and shows its name in the prompt path (lukas@urban:~/portfolio$).
 const sections = Array.from(document.getElementsByClassName('section-content'));
 const navLi = Array.from(document.getElementsByClassName('nav-li'));
+const navPath = document.getElementById('nav-path');
 
 let activeIndex = -1;
 
@@ -15,6 +16,7 @@ function updateActive() {
     if (navLi[activeIndex]) navLi[activeIndex].classList.remove('active-btn');
     activeIndex = index;
     navLi[activeIndex].classList.add('active-btn');
+    if (navPath) navPath.textContent = '~/' + sections[activeIndex].dataset.path;
 }
 
 updateActive();

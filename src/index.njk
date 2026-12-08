@@ -31,11 +31,12 @@ pageTitle: Main
 <body class="overflow-x-hidden">
 {% include "partials/notification.njk" %}
 
+{% set navPath = "/intro" %}
 {% include "partials/nav.njk" %}
 
 <main>
 <!-- Introduction -->
-<section class="section-content c-section" id="introduction">
+<section class="section-content c-section" id="introduction" data-path="intro">
     <div class="c-term">
         <div class="c-term-bar"><span>~/portfolio</span><span class="c-term-dots" aria-hidden="true">[x]</span></div>
         <div class="c-intro-grid">
@@ -60,7 +61,7 @@ pageTitle: Main
 </section>
 
 <!-- Portfolio (projects come from _data/projects.yaml) -->
-<section class="section-content c-section" id="portfolio">
+<section class="section-content c-section" id="portfolio" data-path="portfolio">
     <div class="c-project-grid">
         <div class="c-project-intro">
             <p class="c-prompt">ls ./projects</p>
@@ -88,7 +89,7 @@ pageTitle: Main
 </section>
 
 <!-- About me -->
-<section class="section-content c-section" id="about-me">
+<section class="section-content c-section" id="about-me" data-path="about_me">
     <div class="c-term">
         <div class="c-term-bar"><span>~/about_me</span><span class="c-term-dots" aria-hidden="true">[x]</span></div>
         <div class="c-about">
@@ -127,7 +128,7 @@ pageTitle: Main
 </section>
 
 <!-- Contact -->
-<section class="section-content c-section" id="contact">
+<section class="section-content c-section" id="contact" data-path="contact">
     <div class="c-term">
         <div class="c-term-bar"><span>~/contact</span><span class="c-term-dots" aria-hidden="true">[x]</span></div>
         <div class="c-contact">
