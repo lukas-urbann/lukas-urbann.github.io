@@ -41,6 +41,9 @@ langPath: articles/
             <p class="c-prompt">ls -t ./articles</p>
             <h1 class="c-articles-title">{{ strings.articles.title | t(lang) }}<span class="c-cursor" aria-hidden="true"></span></h1>
             <p class="c-articles-intro">{{ strings.articles.intro | t(lang) }}</p>
+            {%- if lang.code == "en" %}
+            <p class="c-articles-note">{{ strings.articles.language_note | t(lang) }}</p>
+            {%- endif %}
             <p class="c-muted text-sm">total {{ collections.articles.length }}</p>
 
             {% if collections.articles.length %}

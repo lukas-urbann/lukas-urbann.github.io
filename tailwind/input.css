@@ -397,6 +397,15 @@
     @apply mt-4 mb-2 max-w-2xl text-lg;
 }
 
+.c-articles-note {
+    @apply max-w-2xl mb-2 text-sm text-term-muted;
+}
+
+.c-articles-note::before {
+    content: "// ";
+    @apply text-normal-red;
+}
+
 .c-article-list {
     @apply mt-8 border-t border-term-line;
 }

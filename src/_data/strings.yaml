@@ -153,6 +153,10 @@ articles:
   intro:
     cz: Myšlenky, poznámky a věci, které jsem se naučil při vývoji her.
     en: Thoughts, notes and things I've learned while making games.
+  # Shown only above the English list: most posts are in Czech.
+  language_note:
+    cz: Píšu hlavně česky. Anglicky píšu jen to, co považuji za důležité mít anglicky.
+    en: I mostly write in my native language, Czech. I write in English only about things I consider important to have in English.
   meta_description:
     cz: Články a poznámky Lukáše Urbana o vývoji her, Unity a C#.
     en: Articles and notes by Lukáš Urban about game development, Unity and C#.
